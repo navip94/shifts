@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <script>
+  <script>
     (function() {
       const PASSWORD = '9534';
       const KEY = 'shift_app_unlocked';
@@ -209,6 +209,11 @@
       border-radius: var(--radius-lg); padding: 12px; box-shadow: var(--shadow-card);
     }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .cal-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
     .cal-nav {
       background: var(--surface-elevated); border: 1px solid var(--border);
@@ -217,6 +222,35 @@
       transition: all 0.18s ease;
     }
     .cal-nav:active { transform: scale(0.93); background: var(--surface-hover); }
+
+    .cal-today-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .cal-today-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .cal-today-btn:active {
+      transform: scale(0.94);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+    .cal-today-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-blue-glow);
+    }
 
     .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
     .cal-weekdays div { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding-bottom: 6px; }
@@ -487,7 +521,10 @@
       <div class="cal-header">
         <button type="button" class="cal-nav" onclick="changeMonth(-1)">‹</button>
         <div class="cal-title" id="calMonthTitle"></div>
-        <button type="button" class="cal-nav" onclick="changeMonth(1)">›</button>
+        <div class="cal-header-actions">
+          <button type="button" class="cal-today-btn" id="calTodayBtn" onclick="goToToday()">Сегодня</button>
+          <button type="button" class="cal-nav" onclick="changeMonth(1)">›</button>
+        </div>
       </div>
       <div class="cal-weekdays">
         <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
@@ -1032,6 +1069,18 @@
       if (state.selectedDay > daysInNewMonth) state.selectedDay = daysInNewMonth;
       state.selectedYear = state.viewYear;
       state.selectedMonth = state.viewMonth;
+      renderCalendar();
+      renderHistory();
+      updateDurationHint();
+    }
+
+    function goToToday() {
+      const now = getNow();
+      state.viewYear = now.getFullYear();
+      state.viewMonth = now.getMonth();
+      state.selectedYear = state.viewYear;
+      state.selectedMonth = state.viewMonth;
+      state.selectedDay = now.getDate();
       renderCalendar();
       renderHistory();
       updateDurationHint();
