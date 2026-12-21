@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <script>
+    (function() {
+      const PASSWORD = '9534';
+      const KEY = 'shift_app_unlocked';
+      if (sessionStorage.getItem(KEY) === 'yes') return;
+      const input = prompt('Введите пароль для доступа:');
+      if (input === PASSWORD) {
+        sessionStorage.setItem(KEY, 'yes');
+      } else {
+        document.documentElement.innerHTML = '<body style="background:#11141d;color:#f8fafc;font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center"><div><h2 style="margin:0 0 8px">Доступ запрещён</h2><p style="margin:0;color:#94a3b8;font-size:14px">Обновите страницу и введите пароль</p></div></body>';
+        throw new Error('Access denied');
+      }
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
