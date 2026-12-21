@@ -484,7 +484,7 @@
         <div class="brand-icon">📅</div>
         <h2>Планировщик смен</h2>
       </div>
-      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Светлая</button>
+      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌓 Авто</button>
     </div>
 
     <span class="section-label">Сотрудник</span>
@@ -582,7 +582,7 @@
       <div class="history-list" id="historyList"></div>
     </div>
 
-    <div class="app-footer">О версии · Версия 0.7.6</div>
+    <div class="app-footer">О версии · Версия 0.7.7</div>
   </div>
 
   <div class="modal-backdrop" id="renameModal">
@@ -1443,12 +1443,33 @@
       }, EXPORT_OPEN_DELAY_MS);
     }
 
-    /* ---------- Тема ---------- */
+    /* ---------- Тема (auto / light / dark) ---------- */
 
-    function applyTheme(theme) {
-      const isLight = theme === 'light';
+    const THEME_CYCLE = ['auto', 'light', 'dark'];
+    const THEME_LABELS = {
+      auto: '🌓 Авто',
+      light: '☀️ Светлая',
+      dark: '🌙 Тёмная'
+    };
+
+    let currentThemeMode = 'auto';
+
+    const systemLightQuery = window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: light)')
+      : null;
+
+    function resolveIsLight(mode) {
+      if (mode === 'light') return true;
+      if (mode === 'dark') return false;
+      return systemLightQuery ? systemLightQuery.matches : false;
+    }
+
+    function applyTheme(mode) {
+      if (!THEME_LABELS[mode]) mode = 'auto';
+      currentThemeMode = mode;
+      const isLight = resolveIsLight(mode);
       document.body.classList.toggle('light', isLight);
-      document.getElementById('themeBtn').textContent = isLight ? '🌙 Тёмная' : '☀️ Светлая';
+      document.getElementById('themeBtn').textContent = THEME_LABELS[mode];
       const metaTheme = document.getElementById('themeColorMeta');
       if (metaTheme) {
         metaTheme.setAttribute('content', isLight ? '#ffffff' : '#11141d');
@@ -1456,9 +1477,21 @@
     }
 
     function toggleTheme() {
-      const next = document.body.classList.contains('light') ? 'dark' : 'light';
+      const idx = THEME_CYCLE.indexOf(currentThemeMode);
+      const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
       writeStorage(STORAGE_KEYS.theme, next);
       applyTheme(next);
+    }
+
+    if (systemLightQuery) {
+      const handler = () => {
+        if (currentThemeMode === 'auto') applyTheme('auto');
+      };
+      if (typeof systemLightQuery.addEventListener === 'function') {
+        systemLightQuery.addEventListener('change', handler);
+      } else if (typeof systemLightQuery.addListener === 'function') {
+        systemLightQuery.addListener(handler);
+      }
     }
 
     /* ---------- Самотесты ---------- */
@@ -1554,7 +1587,7 @@
       initCalendarSwipe();
       updateDurationHint();
       renderHistory();
-      applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
+      applyTheme(readStorage(STORAGE_KEYS.theme, 'auto'));
       runSelfTests();
     }
 
