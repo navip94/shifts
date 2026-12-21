@@ -262,7 +262,7 @@
 
     .history { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 20px; }
     .history-header { display: flex; justify-content: space-between; align-items: center; }
-        .clear-btn {
+    .clear-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -280,26 +280,15 @@
       box-shadow: var(--shadow-card);
       transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
-    .clear-btn .clear-icon {
-      font-size: 13px;
-      line-height: 1;
-      opacity: 0.85;
-    }
-    .clear-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
+    .clear-btn .clear-icon { font-size: 13px; line-height: 1; opacity: 0.85; }
+    .clear-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--text-primary); }
     .clear-btn:active {
       transform: scale(0.96);
       color: var(--weekend);
       border-color: rgba(248, 113, 113, 0.45);
       background: rgba(248, 113, 113, 0.12);
     }
-    .clear-btn:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px var(--accent-blue-glow);
-    }
+    .clear-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
     .rates-details {
       margin-top: 12px; background: var(--surface); border: 1px solid var(--border);
@@ -387,6 +376,18 @@
     .modal-btn.primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: transparent; color: #fff; }
     .modal-btn:active { transform: scale(0.97); }
 
+    .app-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
     html { min-height: 100%; overflow-x: hidden; }
     body { min-height: 100vh; min-height: 100svh; min-height: 100dvh; overflow-x: hidden; overscroll-behavior-y: contain; }
     .app-container { min-width: 0; }
@@ -425,17 +426,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-    }
-        .app-footer {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--text-muted);
-      user-select: none;
     }
   </style>
 </head>
@@ -479,7 +469,7 @@
     </div>
 
     <span class="section-label">Календарь смен</span>
-    <div class="calendar-box">
+    <div class="calendar-box" id="calendarBox">
       <div class="cal-header">
         <button type="button" class="cal-nav" onclick="changeMonth(-1)">‹</button>
         <div class="cal-title" id="calMonthTitle"></div>
@@ -495,11 +485,11 @@
     <div class="time-row">
       <div class="time-field">
         <label for="startTime">Начало</label>
-        <input type="time" id="startTime" value="09:00" oninput="updateDurationHint()">
+        <input type="time" id="startTime" value="09:00" oninput="onTimeInput()">
       </div>
       <div class="time-field">
         <label for="endTime">Конец</label>
-        <input type="time" id="endTime" value="21:00" oninput="updateDurationHint()">
+        <input type="time" id="endTime" value="21:00" oninput="onTimeInput()">
       </div>
     </div>
     <div class="hint" id="durationHint">⏱ Длительность: 12 ч (в пределах одних суток)</div>
@@ -513,7 +503,10 @@
     <div class="history">
       <div class="history-header">
         <h3>Сводка и история</h3>
-              <button type="button" class="clear-btn" onclick="clearHistory()" title="Удалить все смены за этот месяц">           <span class="clear-icon" aria-hidden="true">🗑</span>           <span>Очистить месяц</span>         </button>
+        <button type="button" class="clear-btn" onclick="clearHistory()" title="Удалить все смены за этот месяц">
+          <span class="clear-icon" aria-hidden="true">🗑</span>
+          <span>Очистить месяц</span>
+        </button>
       </div>
 
       <details class="rates-details">
@@ -541,7 +534,6 @@
     <div class="app-footer">О версии · Версия 0.7.5</div>
   </div>
 
-  <!-- Модальное окно переименования -->
   <div class="modal-backdrop" id="renameModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
       <h4 id="renameModalTitle">Переименовать сотрудника</h4>
@@ -553,7 +545,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно подтверждения -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
       <h4 id="confirmModalTitle">Подтвердите действие</h4>
@@ -570,7 +561,8 @@
       history: 'shiftHistory',
       people: 'shiftPeople',
       rates: 'shiftRates',
-      theme: 'shiftTheme'
+      theme: 'shiftTheme',
+      customTimes: 'shiftCustomTimes'
     };
 
     const MONTHS_RU = [
@@ -604,7 +596,6 @@
       }
     };
 
-    // Теперь "сейчас" вычисляется динамически, а не фиксируется при загрузке.
     function getNow() { return new Date(); }
 
     const initNow = getNow();
@@ -632,6 +623,45 @@
     function getPresetConfig(personId, type) {
       const personPresets = PRESETS_BY_PERSON[personId] || PRESETS_BY_PERSON[1];
       return personPresets[type] || personPresets.day;
+    }
+
+    function getCustomTimes() {
+      const data = readStorage(STORAGE_KEYS.customTimes, {});
+      return data && typeof data === 'object' ? data : {};
+    }
+
+    function saveCustomTimes(map) {
+      writeStorage(STORAGE_KEYS.customTimes, map);
+    }
+
+    function getCustomTimeKey(personId, presetType) {
+      return `${personId}-${presetType}`;
+    }
+
+    function getEffectiveTimes(personId, presetType) {
+      const preset = getPresetConfig(personId, presetType);
+      const custom = getCustomTimes();
+      const entry = custom[getCustomTimeKey(personId, presetType)];
+      if (entry && typeof entry.start === 'string' && typeof entry.end === 'string') {
+        return { start: entry.start, end: entry.end };
+      }
+      return { start: preset.start, end: preset.end };
+    }
+
+    function rememberCustomTimes(personId, presetType, start, end) {
+      const preset = getPresetConfig(personId, presetType);
+      if (start === preset.start && end === preset.end) {
+        const map = getCustomTimes();
+        const key = getCustomTimeKey(personId, presetType);
+        if (map[key]) {
+          delete map[key];
+          saveCustomTimes(map);
+        }
+        return;
+      }
+      const map = getCustomTimes();
+      map[getCustomTimeKey(personId, presetType)] = { start, end };
+      saveCustomTimes(map);
     }
 
     function getAutoShiftTitle(personId, presetType) {
@@ -675,7 +705,6 @@
     }
 
     function computeCurrentShiftInterval() {
-      // Синхронизируем выбранный день с просматриваемым месяцем.
       const y = state.viewYear;
       const m = state.viewMonth;
       const d = Math.min(state.selectedDay, new Date(y, m + 1, 0).getDate());
@@ -780,7 +809,6 @@
       if (typeof cb === 'function') cb();
     });
 
-    // Закрытие по клику на фон и Escape
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
@@ -846,9 +874,9 @@
       if (!isIvan && state.currentPreset === 'san') {
         applyPreset('day');
       } else {
-        const preset = getPresetConfig(state.currentPerson, state.currentPreset);
-        document.getElementById('startTime').value = preset.start;
-        document.getElementById('endTime').value = preset.end;
+        const times = getEffectiveTimes(state.currentPerson, state.currentPreset);
+        document.getElementById('startTime').value = times.start;
+        document.getElementById('endTime').value = times.end;
         updateDurationHint();
       }
       renderCalendar();
@@ -856,12 +884,19 @@
 
     function applyPreset(type) {
       state.currentPreset = type;
-      const preset = getPresetConfig(state.currentPerson, type);
       document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.type === type);
       });
-      document.getElementById('startTime').value = preset.start;
-      document.getElementById('endTime').value = preset.end;
+      const times = getEffectiveTimes(state.currentPerson, type);
+      document.getElementById('startTime').value = times.start;
+      document.getElementById('endTime').value = times.end;
+      updateDurationHint();
+    }
+
+    function onTimeInput() {
+      const start = document.getElementById('startTime').value || '00:00';
+      const end = document.getElementById('endTime').value || '00:00';
+      rememberCustomTimes(state.currentPerson, state.currentPreset, start, end);
       updateDurationHint();
     }
 
@@ -902,10 +937,8 @@
       if (existingIdx !== -1) {
         const existing = history[existingIdx];
         if ((existing.preset || 'day') === state.currentPreset) {
-          // Тот же тип смены — удаляем.
           history.splice(existingIdx, 1);
         } else {
-          // Другой тип смены — заменяем.
           const personName = PEOPLE[state.currentPerson].name;
           const title = getAutoShiftTitle(state.currentPerson, state.currentPreset);
           const startTime = document.getElementById('startTime').value || '08:00';
@@ -981,7 +1014,6 @@
         state.viewMonth = 0;
         state.viewYear++;
       }
-      // Синхронизация выбранного дня с новым месяцем.
       const daysInNewMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
       if (state.selectedDay > daysInNewMonth) state.selectedDay = daysInNewMonth;
       state.selectedYear = state.viewYear;
@@ -1011,7 +1043,6 @@
       const now = getNow();
       const todayStr = makeDateStr(now.getFullYear(), now.getMonth(), now.getDate());
 
-      // Точечное обновление: переиспользуем существующие кнопки дней по data-date.
       const existing = {};
       gridEl.querySelectorAll('.cal-day[data-date]').forEach((el) => {
         existing[el.dataset.date] = el;
@@ -1021,13 +1052,10 @@
       for (let d = 1; d <= daysInMonth; d++) {
         neededDates.add(makeDateStr(viewYear, viewMonth, d));
       }
-      // Удаляем лишние кнопки (другие месяцы).
       Object.keys(existing).forEach((dateStr) => {
         if (!neededDates.has(dateStr)) existing[dateStr].remove();
       });
 
-      // Пересобираем сетку в правильном порядке: пустые + дни.
-      // Проще всего перестроить, но переиспользуя узлы по data-date.
       const frag = document.createDocumentFragment();
 
       for (let i = 0; i < startWeekday; i++) {
@@ -1255,7 +1283,6 @@
           item.preset || 'day'
         );
 
-        // Детерминированный UID — повторный экспорт обновляет событие, а не дублирует.
         const uid = `shift-${item.date}-p${item.personId || 1}-${item.preset || 'day'}@shiftplanner.local`;
 
         lines.push(
@@ -1378,31 +1405,25 @@
         if (!cond) console.error('[self-test] FAIL:', msg);
       };
 
-      // 12-часовая дневная
       const day = computeShiftIntervalForDate(2026, 0, 10, '09:00', '21:00', 'day');
       assert(day.durationMin === 720, 'day duration 720');
       assert(day.mode === 'same-day', 'day mode same-day');
 
-      // Ночная с переходом
       const night = computeShiftIntervalForDate(2026, 0, 10, '21:00', '09:00', 'night');
       assert(night.durationMin === 720, 'night duration 720');
       assert(night.mode === 'overnight', 'night mode overnight');
 
-      // Суточная
       const full = computeShiftIntervalForDate(2026, 0, 10, '09:00', '09:00', 'full');
       assert(full.durationMin === 1440, 'full duration 1440');
       assert(full.mode === '24h', 'full mode 24h');
 
-      // Сан.авиация
       const san = computeShiftIntervalForDate(2026, 0, 10, '08:00', '08:00', 'san');
       assert(san.durationMin === 1440, 'san duration 1440');
       assert(san.mode === '24h', 'san mode 24h');
 
-      // Экранирование ICS
       const esc = escapeIcsText('A;B,C\\D\nE\rF');
       assert(esc === 'A\\;B\\,C\\\\D\\nEF', 'ics escape');
 
-      // Детерминированный UID
       const ics1 = buildIcsContent([{
         date: '2026-01-10', personId: 1, preset: 'day',
         startTime: '09:00', endTime: '21:00', title: 'Иван — Дневная смена'
@@ -1420,11 +1441,62 @@
     }
 
     /* ---------- Инициализация ---------- */
+        /* ---------- Свайп по календарю ---------- */
+
+    function initCalendarSwipe() {
+      const box = document.getElementById('calendarBox');
+      if (!box) return;
+
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      const THRESHOLD_X = 40;
+      const MAX_Y_RATIO = 0.75;
+
+      box.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        tracking = true;
+      }, { passive: true });
+
+      box.addEventListener('touchend', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) < THRESHOLD_X) return;
+        if (Math.abs(dy) > Math.abs(dx) * MAX_Y_RATIO) return;
+        if (dx < 0) {
+          changeMonth(1);
+        } else {
+          changeMonth(-1);
+        }
+      }, { passive: true });
+
+      box.addEventListener('touchcancel', () => {
+        tracking = false;
+      }, { passive: true });
+    }
 
     function initApp() {
       loadSavedPeople();
       loadRates();
       renderCalendar();
+          function initApp() {
+      loadSavedPeople();
+      loadRates();
+      renderCalendar();
+      initCalendarSwipe();
+      updateDurationHint();
+      renderHistory();
+      applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
+      runSelfTests();
+    }
       updateDurationHint();
       renderHistory();
       applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
