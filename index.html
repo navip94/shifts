@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Смены">
+  <meta name="theme-color" content="#090b10" id="themeColorMeta">
+  <title>Планировщик смен — Иван и Ксюша</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #090b10;
+      --bg-app: #11141d;
+      --surface: #181c28;
+      --surface-elevated: #1f2433;
+      --surface-hover: #262c3f;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-blue-glow: rgba(59, 130, 246, 0.28);
+      --accent-teal: #14b8a6;
+      --accent-teal-glow: rgba(20, 184, 166, 0.28);
+      --weekend: #f87171;
+      --money: #34d399;
+      --san: #fbbf24;
+      --shadow-app: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.2);
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    body.light {
+      color-scheme: light;
+      --bg-page: #eef2f6;
+      --bg-app: #ffffff;
+      --surface: #f8fafc;
+      --surface-elevated: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-blue: #2563eb;
+      --accent-blue-glow: rgba(37, 99, 235, 0.2);
+      --accent-teal: #0d9488;
+      --accent-teal-glow: rgba(13, 148, 136, 0.2);
+      --weekend: #e11d48;
+      --money: #059669;
+      --san: #d97706;
+      --shadow-app: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px 24px;
+      box-shadow: var(--shadow-app);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+        background: var(--bg-app);
+      }
+      .app-container {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px 16px 28px;
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.96);
+    }
+
+    .section-label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .person-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 11px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: var(--shadow-card);
+    }
+
+    .person-card:active {
+      transform: scale(0.98);
+    }
+
+    .person-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .person-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .person-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .person-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .person-card.active[data-person="1"] {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(59, 130, 246, 0.08));
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue), 0 8px 20px -6px var(--accent-blue-glow);
+    }
+
+    .person-card.active[data-person="1"] .person-avatar {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .person-card.active[data-person="2"] {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.18), rgba(20, 184, 166, 0.08));
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 1px var(--accent-teal), 0 8px 20px -6px var(--accent-teal-glow);
+    }
+
+    .person-card.active[data-person="2"] .person-avatar {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .edit-name-trigger {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .edit-name-trigger:active {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    input[type="time"],
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--text-primary);
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: var(--surface-elevated);
+      box-shadow: 0 0 0 3px var(--accent-blue-glow);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preset-grid.four-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .preset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 11px 10px;
+    }
+
+    .preset-btn.active {
+      background: var(--surface-elevated);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 1px var(--accent-blue), 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .calendar-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-title {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .cal-nav {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      width: 44px;
+      height: 40px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .cal-nav:active {
+      transform: scale(0.93);
+      background: var(--surface-hover);
+    }
+
+    .cal-weekdays,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+
+    .cal-weekdays div:nth-child(6),
+    .cal-weekdays div:nth-child(7) {
+      color: var(--weekend);
+    }
+
+    .cal-day {
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .cal-day:active:not(.empty) {
+      transform: scale(0.92);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.weekend {
+      color: var(--weekend);
+    }
+
+    .cal-day.today {
+      box-shadow: inset 0 0 0 2px #60a5fa;
+    }
+
+    .cal-day.p1-day { background: linear-gradient(145deg, #2563eb, #3b82f6) !important; border-color: transparent !important; color: #fff !important; }
+    .cal-day.p1-night { background: linear-gradient(145deg, #3730a3, #4f46e5) !important; border-color: transparent !important; color: #fff !important; }
+    .cal-day.p1-full { background: linear-gradient(145deg, #6b21a8, #9333ea) !important; border-color: transparent !important; color: #fff !important; }
+    .cal-day.p1-san { background: linear-gradient(145deg, #b45309, #f59e0b) !important; border-color: transparent !important; color: #fff !important; }
+
+    .cal-day.p2-day { background: linear-gradient(145deg, #0f766e, #14b8a6) !important; border-color: transparent !important; color: #fff !important; }
+    .cal-day.p2-night { background: linear-gradient(145deg, #0369a1, #0ea5e9) !important; border-color: transparent !important; color: #fff !important; }
+    .cal-day.p2-full { background: linear-gradient(145deg, #047857, #10b981) !important; border-color: transparent !important; color: #fff !important; }
+
+    .cal-day.both-shifts {
+      background: linear-gradient(135deg, var(--c1) 49%, rgba(255,255,255,0.35) 50%, var(--c2) 51%) !important;
+      border-color: transparent !important;
+      color: #fff !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
+      height: 5px;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .time-field label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 16px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px var(--accent-blue-glow);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .main-btn:active {
+      transform: scale(0.98);
+    }
+
+    .person-export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sub-export-btn {
+      min-height: 44px;
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .sub-export-btn:active {
+      transform: scale(0.97);
+      background: var(--surface-hover);
+    }
+
+    .history {
+      margin-top: 26px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .clear-btn:active {
+      color: var(--weekend);
+      background: var(--surface);
+    }
+
+    .rates-details {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+    }
+
+    .rates-summary {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 24px;
+    }
+
+    .rates-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .rates-summary::after {
+      content: '▾';
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    details[open] .rates-summary::after {
+      content: '▴';
+    }
+
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rate-field label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .rate-field input {
+      min-height: 40px;
+      padding: 7px 9px;
+      font-size: 16px;
+      background: var(--bg-app);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent-blue);
+    }
+
+    .stat-card.p2::before {
+      background: var(--accent-teal);
+    }
+
+    .stat-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .stat-pay {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--money);
+      margin-top: 4px;
+    }
+
+    .stat-san {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--san);
+      margin-top: 4px;
+    }
+
+    .history-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-empty {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .history-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid #3b82f6;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-item.p1-day { border-left-color: #3b82f6; }
+    .history-item.p1-night { border-left-color: #6366f1; }
+    .history-item.p1-full { border-left-color: #a855f7; }
+    .history-item.p1-san { border-left-color: #f59e0b; }
+    .history-item.p2-day { border-left-color: #14b8a6; }
+    .history-item.p2-night { border-left-color: #0ea5e9; }
+    .history-item.p2-full { border-left-color: #10b981; }
+
+    .history-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .history-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .history-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reopen-link {
+      font-size: 12px;
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 7px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .del-item-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 15px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .del-item-btn:active {
+      color: var(--weekend);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+
+    /* iPhone / iOS WebKit layout hardening */
+    html { min-height: 100%; overflow-x: hidden; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+    }
+    .app-container { min-width: 0; }
+    .brand { min-width: 0; flex: 1 1 auto; }
+    .brand h2 { min-width: 0; font-size: clamp(17px, 4.6vw, 20px); }
+    .theme-btn { flex: 0 0 auto; white-space: nowrap; }
+    .person-grid, .preset-grid, .time-row, .person-export-row, .stats-grid { min-width: 0; }
+    .person-card, .chip-btn, .sub-export-btn { min-width: 0; }
+    .calendar-box { min-width: 0; }
+    .cal-grid, .cal-weekdays { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 5px); }
+    .cal-day { width: 100%; min-width: 0; height: clamp(40px, 11vw, 46px); }
+    .history-header { gap: 8px; flex-wrap: wrap; }
+    .history-item { min-width: 0; }
+    .history-title, .history-meta { overflow-wrap: anywhere; }
+    button, input, summary { touch-action: manipulation; }
+
+    @media (max-width: 380px) {
+      .app-container { padding-left: 12px; padding-right: 12px; }
+      .top-bar { gap: 8px; }
+      .brand { gap: 7px; }
+      .brand-icon { width: 34px; height: 34px; flex: 0 0 34px; }
+      .brand h2 { font-size: 17px; }
+      .theme-btn { padding: 6px 9px; font-size: 12px; }
+      .person-grid { gap: 7px; }
+      .person-card { gap: 6px; padding: 9px 7px; }
+      .person-avatar { width: 31px; height: 31px; flex: 0 0 31px; }
+      .person-title { font-size: 14px; }
+      .edit-name-trigger { width: 26px; height: 28px; }
+      .chip-btn { font-size: 12px; padding-left: 5px; padding-right: 5px; }
+      .calendar-box { padding: 9px; }
+      .cal-weekdays div { font-size: 10px; }
+      .cal-day { font-size: 14px; }
+      .main-btn { font-size: 14px; padding-left: 10px; padding-right: 10px; }
+      .sub-export-btn { font-size: 12px; padding: 8px 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">📅</div>
+        <h2>Планировщик смен</h2>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Светлая</button>
+    </div>
+
+    <span class="section-label">Сотрудник</span>
+    <div class="person-grid">
+      <div class="person-card active" data-person="1" role="button" tabindex="0" onclick="selectPerson(1)">
+        <div class="person-avatar">👨‍⚕️</div>
+        <div class="person-info">
+          <div class="person-title" id="personNameDisplay1">Иван</div>
+          <div class="person-sub">Смены с 09:00</div>
+        </div>
+        <button type="button" class="edit-name-trigger" title="Изменить имя" onclick="renamePerson(event, 1)">✏️</button>
+      </div>
+
+      <div class="person-card" data-person="2" role="button" tabindex="0" onclick="selectPerson(2)">
+        <div class="person-avatar">👩‍⚕️</div>
+        <div class="person-info">
+          <div class="person-title" id="personNameDisplay2">Ксюша</div>
+          <div class="person-sub">Смены с 08:00</div>
+        </div>
+        <button type="button" class="edit-name-trigger" title="Изменить имя" onclick="renamePerson(event, 2)">✏️</button>
+      </div>
+    </div>
+
+    <span class="section-label">Тип смены</span>
+    <div class="preset-grid four-cols" id="presetGrid">
+      <button type="button" class="chip-btn preset-btn active" data-type="day" onclick="applyPreset('day')">☀️ Дневная</button>
+      <button type="button" class="chip-btn preset-btn" data-type="night" onclick="applyPreset('night')">🌙 Ночная</button>
+      <button type="button" class="chip-btn preset-btn" data-type="full" onclick="applyPreset('full')">🔄 Суточная</button>
+      <button type="button" class="chip-btn preset-btn" id="sanPresetBtn" data-type="san" onclick="applyPreset('san')">🚁 Сан.авиация</button>
+    </div>
+
+    <span class="section-label">Календарь смен</span>
+    <div class="calendar-box">
+      <div class="cal-header">
+        <button type="button" class="cal-nav" onclick="changeMonth(-1)">‹</button>
+        <div class="cal-title" id="calMonthTitle"></div>
+        <button type="button" class="cal-nav" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-weekdays">
+        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <noscript><p style="margin:10px 2px 2px;color:var(--text-secondary);font-size:13px;line-height:1.45">Для работы календаря и кнопок откройте этот файл в полноценном браузере. Встроенный просмотрщик iPhone показывает только статичную страницу и отключает сценарии.</p></noscript>
+    </div>
+
+    <div class="time-row">
+      <div class="time-field">
+        <label for="startTime">Начало</label>
+        <input type="time" id="startTime" value="09:00" oninput="updateDurationHint()">
+      </div>
+      <div class="time-field">
+        <label for="endTime">Конец</label>
+        <input type="time" id="endTime" value="21:00" oninput="updateDurationHint()">
+      </div>
+    </div>
+    <div class="hint" id="durationHint">⏱ Длительность: 12 ч (в пределах одних суток)</div>
+
+    <button type="button" class="main-btn" id="exportBtn" onclick="exportMonthToGoogle()">Добавить весь месяц в Календарь (.ics)</button>
+    <div class="person-export-row">
+      <button type="button" class="sub-export-btn" id="exportP1Btn" onclick="exportPersonMonth(1)">👨‍⚕️ Иван (.ics)</button>
+      <button type="button" class="sub-export-btn" id="exportP2Btn" onclick="exportPersonMonth(2)">👩‍⚕️ Ксюша (.ics)</button>
+    </div>
+
+    <div class="history">
+      <div class="history-header">
+        <h3>Сводка и история</h3>
+        <button type="button" class="clear-btn" onclick="clearHistory()">Очистить месяц</button>
+      </div>
+
+      <details class="rates-details">
+        <summary class="rates-summary">⚙️ Настроить ставки (BYN)</summary>
+        <div class="rates-grid">
+          <div class="rate-field">
+            <label for="rateP1" id="rateLabelP1">Иван (12ч)</label>
+            <input type="number" inputmode="decimal" id="rateP1" value="190" min="0" step="1" oninput="updateRates()">
+          </div>
+          <div class="rate-field">
+            <label for="rateP2" id="rateLabelP2">Ксюша (12ч)</label>
+            <input type="number" inputmode="decimal" id="rateP2" value="190" min="0" step="1" oninput="updateRates()">
+          </div>
+          <div class="rate-field">
+            <label for="rateSan">Сан.авиация</label>
+            <input type="number" inputmode="decimal" id="rateSan" value="10" min="0" step="1" oninput="updateRates()">
+          </div>
+        </div>
+      </details>
+
+      <div class="stats-grid" id="monthStats"></div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      history: 'shiftHistory',
+      people: 'shiftPeople',
+      rates: 'shiftRates',
+      theme: 'shiftTheme'
+    };
+
+    const MONTHS_RU = [
+      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+    ];
+
+    const SHIFT_COLORS = {
+      '1-day': '#3b82f6',
+      '1-night': '#4f46e5',
+      '1-full': '#9333ea',
+      '1-san': '#f59e0b',
+      '2-day': '#14b8a6',
+      '2-night': '#0ea5e9',
+      '2-full': '#10b981'
+    };
+
+    const PEOPLE = { 1: { name: 'Иван' }, 2: { name: 'Ксюша' } };
+
+    const PRESETS_BY_PERSON = {
+      1: {
+        day: { label: 'Дневная смена', start: '09:00', end: '21:00', is24h: false },
+        night: { label: 'Ночная смена', start: '21:00', end: '09:00', is24h: false },
+        full: { label: 'Суточная смена', start: '09:00', end: '09:00', is24h: true },
+        san: { label: 'Сан.авиация', start: '08:00', end: '08:00', is24h: true }
+      },
+      2: {
+        day: { label: 'Дневная смена', start: '08:00', end: '20:00', is24h: false },
+        night: { label: 'Ночная смена', start: '20:00', end: '08:00', is24h: false },
+        full: { label: 'Суточная смена', start: '08:00', end: '08:00', is24h: true }
+      }
+    };
+
+    const now = new Date();
+    const state = {
+      currentPerson: 1,
+      currentPreset: 'day',
+      selectedYear: now.getFullYear(),
+      selectedMonth: now.getMonth(),
+      selectedDay: now.getDate(),
+      viewYear: now.getFullYear(),
+      viewMonth: now.getMonth(),
+      rates: { p1: 190, p2: 190, san: 10 }
+    };
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const pad2 = (n) => (n < 10 ? '0' + n : String(n));
+    const makeDateStr = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    const getMonthPrefix = (y, m) => `${y}-${pad2(m + 1)}-`;
+    const formatHours = (mins) => Math.round((mins / 60) * 10) / 10;
+
+    function getPresetConfig(personId, type) {
+      const personPresets = PRESETS_BY_PERSON[personId] || PRESETS_BY_PERSON[1];
+      return personPresets[type] || personPresets.day;
+    }
+
+    function getAutoShiftTitle(personId, presetType) {
+      const preset = getPresetConfig(personId, presetType);
+      return `${PEOPLE[personId].name} — ${preset.label}`;
+    }
+
+    function parseTimeToMinutes(str) {
+      const parts = (str || '').split(':');
+      return parts.length < 2 ? 0 : Number(parts[0]) * 60 + Number(parts[1]);
+    }
+
+    function formatGoogleDateLocal(date) {
+      return (
+        date.getFullYear() +
+        pad2(date.getMonth() + 1) +
+        pad2(date.getDate()) +
+        'T' +
+        pad2(date.getHours()) +
+        pad2(date.getMinutes()) +
+        '00'
+      );
+    }
+
+    function computeShiftIntervalForDate(y, m, d, startStr, endStr, presetType) {
+      const sMin = parseTimeToMinutes(startStr || '08:00');
+      const eMin = parseTimeToMinutes(endStr || '20:00');
+      const startDate = new Date(y, m, d, Math.floor(sMin / 60), sMin % 60, 0);
+      let dur = eMin - sMin;
+      let mode = 'same-day';
+
+      if ((presetType === 'full' || presetType === 'san') && sMin === eMin) {
+        dur = 1440;
+        mode = '24h';
+      } else if (dur <= 0) {
+        dur += 1440;
+        mode = 'overnight';
+      }
+
+      return { startDate, endDate: new Date(startDate.getTime() + dur * 60000), durationMin: dur, mode };
+    }
+
+    function computeCurrentShiftInterval() {
+      return computeShiftIntervalForDate(
+        state.selectedYear,
+        state.selectedMonth,
+        state.selectedDay,
+        document.getElementById('startTime').value || '08:00',
+        document.getElementById('endTime').value || '20:00',
+        state.currentPreset
+      );
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function getHistory() {
+      const data = readStorage(STORAGE_KEYS.history, []);
+      return Array.isArray(data) ? data : [];
+    }
+
+    function saveHistory(list) {
+      writeStorage(STORAGE_KEYS.history, list);
+    }
+
+    function getMonthShifts(year = state.viewYear, month = state.viewMonth) {
+      const prefix = getMonthPrefix(year, month);
+      return getHistory().filter((item) => item && item.date && item.date.startsWith(prefix));
+    }
+
+    function loadSavedPeople() {
+      const saved = readStorage(STORAGE_KEYS.people, null);
+      if (saved && saved[1] && saved[2]) {
+        PEOPLE[1].name = saved[1].name || 'Иван';
+        PEOPLE[2].name = saved[2].name || 'Ксюша';
+      }
+      document.getElementById('personNameDisplay1').textContent = PEOPLE[1].name;
+      document.getElementById('personNameDisplay2').textContent = PEOPLE[2].name;
+    }
+
+    function renamePerson(event, id) {
+      event.stopPropagation();
+      const defaultName = id === 1 ? 'Иван' : 'Ксюша';
+      const nextName = prompt('Введите новое имя сотрудника:', PEOPLE[id].name);
+      if (nextName === null) return;
+      const val = nextName.trim() || defaultName;
+      PEOPLE[id].name = val;
+      document.getElementById(`personNameDisplay${id}`).textContent = val;
+      writeStorage(STORAGE_KEYS.people, PEOPLE);
+      renderCalendar();
+      renderHistory();
+    }
+
+    function loadRates() {
+      const saved = readStorage(STORAGE_KEYS.rates, null);
+      if (saved) {
+        if (typeof saved.p1 === 'number') state.rates.p1 = saved.p1;
+        if (typeof saved.p2 === 'number') state.rates.p2 = saved.p2;
+        if (typeof saved.san === 'number') state.rates.san = saved.san;
+      }
+      document.getElementById('rateP1').value = state.rates.p1;
+      document.getElementById('rateP2').value = state.rates.p2;
+      document.getElementById('rateSan').value = state.rates.san;
+      updateRateLabels();
+    }
+
+    function updateRateLabels() {
+      document.getElementById('rateLabelP1').textContent = `${PEOPLE[1].name} (12ч)`;
+      document.getElementById('rateLabelP2').textContent = `${PEOPLE[2].name} (12ч)`;
+    }
+
+    function updateRates() {
+      const v1 = parseFloat(document.getElementById('rateP1').value);
+      const v2 = parseFloat(document.getElementById('rateP2').value);
+      const vSan = parseFloat(document.getElementById('rateSan').value);
+      state.rates.p1 = Number.isNaN(v1) ? 0 : v1;
+      state.rates.p2 = Number.isNaN(v2) ? 0 : v2;
+      state.rates.san = Number.isNaN(vSan) ? 0 : vSan;
+      writeStorage(STORAGE_KEYS.rates, state.rates);
+      renderHistory();
+    }
+
+    function selectPerson(id) {
+      state.currentPerson = id;
+      document.querySelectorAll('.person-card').forEach((card) => {
+        card.classList.toggle('active', Number(card.dataset.person) === id);
+      });
+
+      const isIvan = id === 1;
+      document.getElementById('sanPresetBtn').style.display = isIvan ? '' : 'none';
+      document.getElementById('presetGrid').classList.toggle('four-cols', isIvan);
+
+      if (!isIvan && state.currentPreset === 'san') {
+        applyPreset('day');
+      } else {
+        const preset = getPresetConfig(state.currentPerson, state.currentPreset);
+        document.getElementById('startTime').value = preset.start;
+        document.getElementById('endTime').value = preset.end;
+        updateDurationHint();
+      }
+      renderCalendar();
+    }
+
+    function applyPreset(type) {
+      state.currentPreset = type;
+      const preset = getPresetConfig(state.currentPerson, type);
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+      document.getElementById('startTime').value = preset.start;
+      document.getElementById('endTime').value = preset.end;
+      updateDurationHint();
+    }
+
+    function updateDurationHint() {
+      const info = computeCurrentShiftInterval();
+      const hours = formatHours(info.durationMin);
+      const suffix =
+        info.mode === '24h'
+          ? '(суточная смена, до следующего дня)'
+          : info.mode === 'overnight'
+          ? '(с переходом на следующие сутки)'
+          : '(в пределах одних суток)';
+      document.getElementById('durationHint').textContent = `⏱ Длительность: ${hours} ч ${suffix}`;
+    }
+
+    function buildSingleGoogleUrl(title, startDate, endDate) {
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: title,
+        dates: `${formatGoogleDateLocal(startDate)}/${formatGoogleDateLocal(endDate)}`,
+        ctz: 'Europe/Minsk'
+      });
+      return ['https://', 'calendar.', 'google.com', '/calendar/render?'].join('') + params.toString();
+    }
+
+    function toggleDayShift(y, m, d) {
+      state.selectedYear = y;
+      state.selectedMonth = m;
+      state.selectedDay = d;
+      const dateStr = makeDateStr(y, m, d);
+      const history = getHistory();
+      const existingIdx = history.findIndex(
+        (item) => item && item.date === dateStr && (item.personId || 1) === state.currentPerson
+      );
+
+      if (existingIdx !== -1) {
+        history.splice(existingIdx, 1);
+      } else {
+        const personName = PEOPLE[state.currentPerson].name;
+        const title = getAutoShiftTitle(state.currentPerson, state.currentPreset);
+        const startTime = document.getElementById('startTime').value || '08:00';
+        const endTime = document.getElementById('endTime').value || '20:00';
+        const interval = computeShiftIntervalForDate(y, m, d, startTime, endTime, state.currentPreset);
+
+        history.push({
+          personId: state.currentPerson,
+          personName,
+          preset: state.currentPreset,
+          title,
+          date: dateStr,
+          startTime,
+          endTime,
+          url: buildSingleGoogleUrl(title, interval.startDate, interval.endDate)
+        });
+        history.sort((a, b) => a.date.localeCompare(b.date) || a.personId - b.personId);
+      }
+
+      saveHistory(history);
+      renderCalendar();
+      renderHistory();
+      updateDurationHint();
+    }
+
+    function deleteHistoryItem(dateStr, personId) {
+      const updated = getHistory().filter(
+        (item) => !(item && item.date === dateStr && (item.personId || 1) === personId)
+      );
+      saveHistory(updated);
+      renderCalendar();
+      renderHistory();
+    }
+
+    function clearHistory() {
+      const prefix = getMonthPrefix(state.viewYear, state.viewMonth);
+      const remaining = getHistory().filter((item) => !(item && item.date && item.date.startsWith(prefix)));
+      saveHistory(remaining);
+      renderCalendar();
+      renderHistory();
+    }
+
+    function changeMonth(delta) {
+      state.viewMonth += delta;
+      if (state.viewMonth < 0) {
+        state.viewMonth = 11;
+        state.viewYear--;
+      } else if (state.viewMonth > 11) {
+        state.viewMonth = 0;
+        state.viewYear++;
+      }
+      renderCalendar();
+      renderHistory();
+    }
+
+    function renderCalendar() {
+      const { viewYear, viewMonth } = state;
+      document.getElementById('calMonthTitle').textContent = `${MONTHS_RU[viewMonth]} ${viewYear}`;
+      const gridEl = document.getElementById('calGrid');
+      const history = getHistory();
+      const shiftsByDate = {};
+
+      history.forEach((item) => {
+        if (!item || !item.date) return;
+        if (!shiftsByDate[item.date]) shiftsByDate[item.date] = {};
+        shiftsByDate[item.date][item.personId || 1] = item.preset || 'day';
+      });
+
+      let startWeekday = new Date(viewYear, viewMonth, 1).getDay() - 1;
+      if (startWeekday < 0) startWeekday = 6;
+
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayStr = makeDateStr(now.getFullYear(), now.getMonth(), now.getDate());
+      gridEl.innerHTML = '';
+
+      for (let i = 0; i < startWeekday; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        gridEl.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = makeDateStr(viewYear, viewMonth, d);
+        const weekday = (startWeekday + d - 1) % 7;
+        const dayShifts = shiftsByDate[dateStr] || {};
+        const s1 = dayShifts[1];
+        const s2 = dayShifts[2];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cls = 'cal-day';
+        if (weekday >= 5) cls += ' weekend';
+        if (dateStr === todayStr) cls += ' today';
+
+        if (s1 && s2) {
+          cls += ' both-shifts';
+          btn.style.setProperty('--c1', SHIFT_COLORS[`1-${s1}`]);
+          btn.style.setProperty('--c2', SHIFT_COLORS[`2-${s2}`]);
+        } else if (s1) {
+          cls += ` p1-${s1}`;
+        } else if (s2) {
+          cls += ` p2-${s2}`;
+        }
+
+        btn.className = cls;
+
+        const num = document.createElement('span');
+        num.textContent = String(d);
+        btn.appendChild(num);
+
+        if (s1 || s2) {
+          const dots = document.createElement('div');
+          dots.className = 'cal-dots';
+          if (s1) {
+            const dot1 = document.createElement('span');
+            dot1.className = 'dot';
+            dots.appendChild(dot1);
+          }
+          if (s2) {
+            const dot2 = document.createElement('span');
+            dot2.className = 'dot';
+            dots.appendChild(dot2);
+          }
+          btn.appendChild(dots);
+        }
+
+        btn.onclick = () => toggleDayShift(viewYear, viewMonth, d);
+        gridEl.appendChild(btn);
+      }
+
+      const monthShifts = getMonthShifts();
+      const p1Count = monthShifts.filter((it) => (it.personId || 1) === 1).length;
+      const p2Count = monthShifts.filter((it) => (it.personId || 1) === 2).length;
+
+      document.getElementById('exportBtn').textContent = isIOS
+        ? `Добавить все смены в Календарь (${monthShifts.length} см.)`
+        : `Скачать оба календаря (${monthShifts.length} см.)`;
+      document.getElementById('exportP1Btn').textContent = `👨‍⚕️ ${PEOPLE[1].name} (${p1Count} см.)`;
+      document.getElementById('exportP2Btn').textContent = `👩‍⚕️ ${PEOPLE[2].name} (${p2Count} см.)`;
+    }
+
+    function renderMonthStats(monthShifts) {
+      const statsEl = document.getElementById('monthStats');
+      updateRateLabels();
+
+      const totals = {
+        1: { count: 0, mins: 0, pay: 0, sanCount: 0, sanMins: 0 },
+        2: { count: 0, mins: 0, pay: 0 }
+      };
+
+      monthShifts.forEach((item) => {
+        const pid = item.personId === 2 ? 2 : 1;
+        const [y, m, d] = item.date.split('-').map(Number);
+        const interval = computeShiftIntervalForDate(
+          y,
+          m - 1,
+          d,
+          item.startTime,
+          item.endTime,
+          item.preset || 'day'
+        );
+
+        totals[pid].count += 1;
+        totals[pid].mins += interval.durationMin;
+
+        if (pid === 1 && item.preset === 'san') {
+          totals[1].sanCount += 1;
+          totals[1].sanMins += interval.durationMin;
+          totals[1].pay += state.rates.san;
+        } else {
+          const rate12 = pid === 1 ? state.rates.p1 : state.rates.p2;
+          totals[pid].pay += (interval.durationMin / 720) * rate12;
+        }
+      });
+
+      statsEl.innerHTML = '';
+      [1, 2].forEach((pid) => {
+        const card = document.createElement('div');
+        card.className = 'stat-card' + (pid === 2 ? ' p2' : '');
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'stat-name';
+        nameEl.textContent = `${PEOPLE[pid].name} (${MONTHS_RU[state.viewMonth].toLowerCase()})`;
+
+        const valEl = document.createElement('div');
+        valEl.className = 'stat-val';
+        valEl.textContent = `${formatHours(totals[pid].mins)} ч · ${totals[pid].count} см.`;
+
+        const payEl = document.createElement('div');
+        payEl.className = 'stat-pay';
+        payEl.textContent = `≈ ${Math.round(totals[pid].pay * 100) / 100} BYN`;
+
+        card.append(nameEl, valEl, payEl);
+
+        if (pid === 1 && totals[1].sanCount > 0) {
+          const sanEl = document.createElement('div');
+          sanEl.className = 'stat-san';
+          const sanPay = Math.round(totals[1].sanCount * state.rates.san * 100) / 100;
+          sanEl.textContent = `🚁 Сан.авиация: ${formatHours(totals[1].sanMins)} ч (${sanPay} BYN)`;
+          card.appendChild(sanEl);
+        }
+
+        statsEl.appendChild(card);
+      });
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById('historyList');
+      const monthShifts = getMonthShifts();
+      renderMonthStats(monthShifts);
+
+      listEl.innerHTML = '';
+      if (!monthShifts.length) {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'history-empty';
+        emptyEl.textContent = `За ${MONTHS_RU[state.viewMonth]} смен пока нет`;
+        listEl.appendChild(emptyEl);
+        return;
+      }
+
+      monthShifts.forEach((item) => {
+        const pid = item.personId || 1;
+        const row = document.createElement('div');
+        row.className = `history-item p${pid}-${item.preset || 'day'}`;
+
+        const info = document.createElement('div');
+        const main = document.createElement('div');
+        main.className = 'history-title';
+        main.textContent = item.title;
+
+        const meta = document.createElement('div');
+        meta.className = 'history-meta';
+        meta.textContent = `${item.date} · ${item.startTime}–${item.endTime}`;
+        info.append(main, meta);
+
+        const actions = document.createElement('div');
+        actions.className = 'history-actions';
+
+        const link = document.createElement('a');
+        link.className = 'reopen-link';
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '+ Google';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-item-btn';
+        delBtn.title = 'Удалить запись';
+        delBtn.textContent = '✕';
+        delBtn.onclick = () => deleteHistoryItem(item.date, pid);
+
+        actions.append(link, delBtn);
+        row.append(info, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    function escapeIcsText(str) {
+      const bs = String.fromCharCode(92);
+      const nl = String.fromCharCode(10);
+      return String(str || '')
+        .split(bs).join(bs + bs)
+        .split(';').join(bs + ';')
+        .split(',').join(bs + ',')
+        .split(nl).join(bs + 'n');
+    }
+
+    function buildIcsContent(shiftsList, calTitle) {
+      const stamp = `${formatGoogleDateLocal(new Date())}Z`;
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Shift Planner//Ivan & Ksyusha//RU',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        `X-WR-CALNAME:${escapeIcsText(calTitle)}`
+      ];
+
+      shiftsList.forEach((item, idx) => {
+        const [y, m, d] = item.date.split('-').map(Number);
+        const interval = computeShiftIntervalForDate(
+          y,
+          m - 1,
+          d,
+          item.startTime,
+          item.endTime,
+          item.preset || 'day'
+        );
+
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:shift-${item.date}-p${item.personId || 1}-${idx}@shiftplanner.local`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART;TZID=Europe/Minsk:${formatGoogleDateLocal(interval.startDate)}`,
+          `DTEND;TZID=Europe/Minsk:${formatGoogleDateLocal(interval.endDate)}`,
+          `SUMMARY:${escapeIcsText(item.title)}`,
+          'END:VEVENT'
+        );
+      });
+
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    async function downloadIcsFile(shiftsList, filename, calTitle) {
+      const icsContent = buildIcsContent(shiftsList, calTitle);
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+
+      // On iPhone prefer the native Share sheet: it can pass the .ics file to Calendar/Files.
+      if (isIOS && typeof navigator.share === 'function' && typeof File === 'function') {
+        try {
+          const file = new File([blob], filename, { type: 'text/calendar' });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: calTitle });
+            return;
+          }
+        } catch (error) {
+          if (error && error.name === 'AbortError') return;
+          // Continue to the Blob URL fallback if sharing is unavailable.
+        }
+      }
+
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = filename;
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      // Keep the URL alive long enough for iOS to process the download.
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+    }
+
+    function exportPersonMonth(personId) {
+      const shifts = getMonthShifts().filter((it) => (it.personId || 1) === personId);
+      if (!shifts.length) {
+        alert(`У сотрудника «${PEOPLE[personId].name}» за ${MONTHS_RU[state.viewMonth]} ${state.viewYear} смен пока нет.`);
+        return;
+      }
+      const slug = personId === 1 ? 'ivan' : 'ksyusha';
+      const filename = `${slug}-${state.viewYear}-${pad2(state.viewMonth + 1)}.ics`;
+      downloadIcsFile(shifts, filename, `${PEOPLE[personId].name} — Смены`);
+    }
+
+    function exportMonthToGoogle() {
+      const monthShifts = getMonthShifts();
+      if (!monthShifts.length) {
+        alert(`За ${MONTHS_RU[state.viewMonth]} ${state.viewYear} пока не проставлено ни одной смены. Нажмите на нужные числа в календаре.`);
+        return;
+      }
+
+      const ym = `${state.viewYear}-${pad2(state.viewMonth + 1)}`;
+
+      if (isIOS) {
+        downloadIcsFile(
+          monthShifts,
+          `shifts-${ym}.ics`,
+          `${PEOPLE[1].name} и ${PEOPLE[2].name} — Смены`
+        );
+        return;
+      }
+
+      const p1Shifts = monthShifts.filter((it) => (it.personId || 1) === 1);
+      const p2Shifts = monthShifts.filter((it) => (it.personId || 1) === 2);
+
+      if (p1Shifts.length) {
+        downloadIcsFile(p1Shifts, `ivan-${ym}.ics`, `${PEOPLE[1].name} — Смены`);
+      }
+      if (p2Shifts.length) {
+        setTimeout(() => {
+          downloadIcsFile(p2Shifts, `ksyusha-${ym}.ics`, `${PEOPLE[2].name} — Смены`);
+        }, p1Shifts.length ? 300 : 0);
+      }
+
+      setTimeout(() => {
+        window.open(['https://', 'calendar.', 'google.com', '/calendar/u/0/r/settings/export'].join(''), '_blank', 'noopener,noreferrer');
+      }, 500);
+    }
+
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.classList.toggle('light', isLight);
+      document.getElementById('themeBtn').textContent = isLight ? '🌙 Тёмная' : '☀️ Светлая';
+      const metaTheme = document.getElementById('themeColorMeta');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isLight ? '#ffffff' : '#11141d');
+      }
+    }
+
+    function toggleTheme() {
+      const next = document.body.classList.contains('light') ? 'dark' : 'light';
+      writeStorage(STORAGE_KEYS.theme, next);
+      applyTheme(next);
+    }
+
+    function initApp() {
+      loadSavedPeople();
+      loadRates();
+      renderCalendar();
+      updateDurationHint();
+      renderHistory();
+      applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
