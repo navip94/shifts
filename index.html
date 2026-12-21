@@ -1440,8 +1440,7 @@
       console.log('[self-test] done');
     }
 
-    /* ---------- Инициализация ---------- */
-        /* ---------- Свайп по календарю ---------- */
+    /* ---------- Свайп по календарю ---------- */
 
     function initCalendarSwipe() {
       const box = document.getElementById('calendarBox');
@@ -1483,20 +1482,13 @@
       }, { passive: true });
     }
 
+    /* ---------- Инициализация ---------- */
+
     function initApp() {
       loadSavedPeople();
       loadRates();
       renderCalendar();
-          function initApp() {
-      loadSavedPeople();
-      loadRates();
-      renderCalendar();
       initCalendarSwipe();
-      updateDurationHint();
-      renderHistory();
-      applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
-      runSelfTests();
-    }
       updateDurationHint();
       renderHistory();
       applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
