@@ -1,20 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <script>
-    (function() {
-      const PASSWORD = '9534';
-      const KEY = 'shift_app_unlocked';
-      if (sessionStorage.getItem(KEY) === 'yes') return;
-      const input = prompt('Введите пароль для доступа:');
-      if (input === PASSWORD) {
-        sessionStorage.setItem(KEY, 'yes');
-      } else {
-        document.documentElement.innerHTML = '<body style="background:#11141d;color:#f8fafc;font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center"><div><h2 style="margin:0 0 8px">Доступ запрещён</h2><p style="margin:0;color:#94a3b8;font-size:14px">Обновите страницу и введите пароль</p></div></body>';
-        throw new Error('Access denied');
-      }
-    })();
-  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,7 +173,7 @@
     }
     .chip-btn:active { transform: scale(0.97); }
 
-    input[type="time"], input[type="number"] {
+    input[type="time"], input[type="number"], input[type="password"] {
       width: 100%; min-height: 44px; padding: 10px 12px;
       border: 1px solid var(--border); border-radius: var(--radius-md);
       font-size: 16px; font-weight: 500; background: var(--surface); color: var(--text-primary);
@@ -209,11 +195,7 @@
       border-radius: var(--radius-lg); padding: 12px; box-shadow: var(--shadow-card);
     }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .cal-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .cal-header-actions { display: flex; align-items: center; gap: 6px; }
     .cal-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
     .cal-nav {
       background: var(--surface-elevated); border: 1px solid var(--border);
@@ -237,20 +219,9 @@
       white-space: nowrap;
       transition: all 0.18s ease;
     }
-    .cal-today-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
-    .cal-today-btn:active {
-      transform: scale(0.94);
-      border-color: var(--accent-blue);
-      color: var(--text-primary);
-    }
-    .cal-today-btn:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px var(--accent-blue-glow);
-    }
+    .cal-today-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--text-primary); }
+    .cal-today-btn:active { transform: scale(0.94); border-color: var(--accent-blue); color: var(--text-primary); }
+    .cal-today-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
     .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
     .cal-weekdays div { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding-bottom: 6px; }
@@ -311,30 +282,18 @@
     .history { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 20px; }
     .history-header { display: flex; justify-content: space-between; align-items: center; }
     .clear-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      min-height: 36px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
+      cursor: pointer; min-height: 36px; padding: 7px 12px; border-radius: 999px; white-space: nowrap;
       box-shadow: var(--shadow-card);
       transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .clear-btn .clear-icon { font-size: 13px; line-height: 1; opacity: 0.85; }
     .clear-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--text-primary); }
     .clear-btn:active {
-      transform: scale(0.96);
-      color: var(--weekend);
-      border-color: rgba(248, 113, 113, 0.45);
-      background: rgba(248, 113, 113, 0.12);
+      transform: scale(0.96); color: var(--weekend);
+      border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.12);
     }
     .clear-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
@@ -425,15 +384,9 @@
     .modal-btn:active { transform: scale(0.97); }
 
     .app-footer {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--text-muted);
-      user-select: none;
+      margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 11px; font-weight: 500; letter-spacing: 0.02em;
+      color: var(--text-muted); user-select: none;
     }
 
     html { min-height: 100%; overflow-x: hidden; }
@@ -478,7 +431,7 @@
   </style>
 </head>
 <body>
-  <div class="app-container">
+  <div class="app-container" id="appContainer">
     <div class="top-bar">
       <div class="brand">
         <div class="brand-icon">📅</div>
@@ -607,6 +560,17 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="passwordModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
+      <h4 id="passwordModalTitle">Введите пароль</h4>
+      <input type="password" id="passwordInput" maxlength="40" autocomplete="off" inputmode="numeric">
+      <p id="passwordError" style="margin:8px 0 0;font-size:13px;color:var(--weekend);display:none">Неверный пароль</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn primary" onclick="confirmPassword()">Войти</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEYS = {
       history: 'shiftHistory',
@@ -615,6 +579,9 @@
       theme: 'shiftTheme',
       customTimes: 'shiftCustomTimes'
     };
+
+    const APP_PASSWORD = '9534';
+    const PASSWORD_KEY = 'shift_app_unlocked';
 
     const MONTHS_RU = [
       'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
@@ -861,6 +828,7 @@
     });
 
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      if (backdrop.id === 'passwordModal') return;
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
           if (backdrop.id === 'renameModal') closeRenameModal();
@@ -870,6 +838,11 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      const passOpen = document.getElementById('passwordModal').classList.contains('open');
+      if (e.key === 'Enter' && passOpen) {
+        confirmPassword();
+        return;
+      }
       if (e.key === 'Escape') {
         if (document.getElementById('renameModal').classList.contains('open')) closeRenameModal();
         if (document.getElementById('confirmModal').classList.contains('open')) closeConfirmModal();
@@ -878,6 +851,25 @@
         confirmRename();
       }
     });
+
+    /* ---------- Пароль ---------- */
+
+    function confirmPassword() {
+      const val = (document.getElementById('passwordInput').value || '').trim();
+      const errEl = document.getElementById('passwordError');
+      if (val === APP_PASSWORD) {
+        sessionStorage.setItem(PASSWORD_KEY, 'yes');
+        document.getElementById('passwordModal').classList.remove('open');
+        errEl.style.display = 'none';
+        const container = document.getElementById('appContainer');
+        container.style.visibility = 'visible';
+        initApp();
+      } else {
+        errEl.style.display = 'block';
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('passwordInput').focus();
+      }
+    }
 
     /* ---------- Ставки ---------- */
 
@@ -1591,7 +1583,22 @@
       runSelfTests();
     }
 
-    initApp();
+    function initAppWithPassword() {
+      const container = document.getElementById('appContainer');
+      if (sessionStorage.getItem(PASSWORD_KEY) === 'yes') {
+        container.style.visibility = 'visible';
+        initApp();
+      } else {
+        container.style.visibility = 'hidden';
+        document.getElementById('passwordModal').classList.add('open');
+        setTimeout(() => {
+          const inp = document.getElementById('passwordInput');
+          if (inp) inp.focus();
+        }, 80);
+      }
+    }
+
+    initAppWithPassword();
   </script>
 </body>
 </html>
