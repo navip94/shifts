@@ -59,15 +59,10 @@
       --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 
     html, body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background: var(--bg-page);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, sans-serif;
@@ -96,360 +91,132 @@
     }
 
     @media (max-width: 480px) {
-      body {
-        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
-        background: var(--bg-app);
-      }
-      .app-container {
-        max-width: 100%;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        padding: 16px 16px 28px;
-      }
+      body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0; background: var(--bg-app); }
+      .app-container { max-width: 100%; border: none; border-radius: 0; box-shadow: none; padding: 16px 16px 28px; }
     }
 
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, #3b82f6, #6366f1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
       box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
     }
-
-    h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    h3 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 
     .theme-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      border-radius: 999px;
-      min-height: 36px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+      border-radius: 999px; min-height: 36px; padding: 7px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
     }
-
-    .theme-btn:active {
-      transform: scale(0.96);
-    }
+    .theme-btn:active { transform: scale(0.96); }
 
     .section-label {
-      display: block;
-      margin-top: 18px;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
+      display: block; margin-top: 18px; margin-bottom: 8px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
     }
 
-    .person-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .person-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .person-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 58px;
-      padding: 11px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      color: var(--text-secondary);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: var(--shadow-card);
+      position: relative; display: flex; align-items: center; gap: 10px;
+      min-height: 58px; padding: 11px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      color: var(--text-secondary); cursor: pointer; text-align: left;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: var(--shadow-card);
     }
-
-    .person-card:active {
-      transform: scale(0.98);
-    }
+    .person-card:active { transform: scale(0.98); }
 
     .person-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      background: var(--surface-elevated); border: 1px solid var(--border); flex-shrink: 0;
       transition: all 0.2s ease;
     }
-
-    .person-info {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .person-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .person-sub {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .person-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    .person-title { font-size: 15px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .person-sub { font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
 
     .person-card.active[data-person="1"] {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(59, 130, 246, 0.08));
       border-color: var(--accent-blue);
       box-shadow: 0 0 0 1px var(--accent-blue), 0 8px 20px -6px var(--accent-blue-glow);
     }
-
     .person-card.active[data-person="1"] .person-avatar {
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      border-color: transparent;
-      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: transparent; color: #fff;
     }
-
     .person-card.active[data-person="2"] {
       background: linear-gradient(135deg, rgba(13, 148, 136, 0.18), rgba(20, 184, 166, 0.08));
       border-color: var(--accent-teal);
       box-shadow: 0 0 0 1px var(--accent-teal), 0 8px 20px -6px var(--accent-teal-glow);
     }
-
     .person-card.active[data-person="2"] .person-avatar {
-      background: linear-gradient(135deg, #0d9488, #14b8a6);
-      border-color: transparent;
-      color: #fff;
+      background: linear-gradient(135deg, #0d9488, #14b8a6); border-color: transparent; color: #fff;
     }
 
     .edit-name-trigger {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted); font-size: 13px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
       transition: all 0.15s ease;
     }
-
-    .edit-name-trigger:active {
-      background: var(--surface-elevated);
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
+    .edit-name-trigger:active { background: var(--surface-elevated); border-color: var(--border-strong); color: var(--text-primary); }
 
     .chip-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 600;
-      min-height: 44px;
-      padding: 10px 8px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
+      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
+      font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 8px;
+      border-radius: var(--radius-md); cursor: pointer;
       transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
+    .chip-btn:active { transform: scale(0.97); }
 
-    .chip-btn:active {
-      transform: scale(0.97);
-    }
-
-    input[type="time"],
-    input[type="number"] {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      font-size: 16px;
-      font-weight: 500;
-      background: var(--surface);
-      color: var(--text-primary);
-      -webkit-appearance: none;
-      appearance: none;
+    input[type="time"], input[type="number"] {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      font-size: 16px; font-weight: 500; background: var(--surface); color: var(--text-primary);
+      -webkit-appearance: none; appearance: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
+    input:focus { outline: none; border-color: var(--accent-blue); background: var(--surface-elevated); box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
-    input:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-      background: var(--surface-elevated);
-      box-shadow: 0 0 0 3px var(--accent-blue-glow);
-    }
-
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .preset-grid.four-cols {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .preset-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 11px 10px;
-    }
-
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preset-grid.four-cols { grid-template-columns: repeat(2, 1fr); }
+    .preset-btn { background: var(--surface); border: 1px solid var(--border); padding: 11px 10px; }
     .preset-btn.active {
-      background: var(--surface-elevated);
-      border-color: var(--accent-blue);
-      color: var(--text-primary);
+      background: var(--surface-elevated); border-color: var(--accent-blue); color: var(--text-primary);
       box-shadow: 0 0 0 1px var(--accent-blue), 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .calendar-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      box-shadow: var(--shadow-card);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 12px; box-shadow: var(--shadow-card);
     }
-
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .cal-title {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-    }
-
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
     .cal-nav {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      width: 44px;
-      height: 40px;
-      font-size: 20px;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); width: 44px; height: 40px; font-size: 20px; line-height: 1;
+      cursor: pointer; color: var(--text-primary); display: flex; align-items: center; justify-content: center;
       transition: all 0.18s ease;
     }
+    .cal-nav:active { transform: scale(0.93); background: var(--surface-hover); }
 
-    .cal-nav:active {
-      transform: scale(0.93);
-      background: var(--surface-hover);
-    }
-
-    .cal-weekdays,
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      text-align: center;
-    }
-
-    .cal-weekdays div {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding-bottom: 6px;
-    }
-
-    .cal-weekdays div:nth-child(6),
-    .cal-weekdays div:nth-child(7) {
-      color: var(--weekend);
-    }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+    .cal-weekdays div { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding-bottom: 6px; }
+    .cal-weekdays div:nth-child(6), .cal-weekdays div:nth-child(7) { color: var(--weekend); }
 
     .cal-day {
-      height: 46px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface-elevated);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      height: 46px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface-elevated); font-size: 15px; font-weight: 600; color: var(--text-primary);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0; transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
     }
-
-    .cal-day:active:not(.empty) {
-      transform: scale(0.92);
-    }
-
-    .cal-day.empty {
-      background: transparent;
-      border-color: transparent;
-      cursor: default;
-    }
-
-    .cal-day.weekend {
-      color: var(--weekend);
-    }
-
-    .cal-day.today {
-      box-shadow: inset 0 0 0 2px #60a5fa;
-    }
+    .cal-day:active:not(.empty) { transform: scale(0.92); }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.weekend { color: var(--weekend); }
+    .cal-day.today { box-shadow: inset 0 0 0 2px #60a5fa; }
 
     .cal-day.p1-day { background: linear-gradient(145deg, #2563eb, #3b82f6) !important; border-color: transparent !important; color: #fff !important; }
     .cal-day.p1-night { background: linear-gradient(145deg, #3730a3, #4f46e5) !important; border-color: transparent !important; color: #fff !important; }
@@ -462,276 +229,115 @@
 
     .cal-day.both-shifts {
       background: linear-gradient(135deg, var(--c1) 49%, rgba(255,255,255,0.35) 50%, var(--c2) 51%) !important;
-      border-color: transparent !important;
-      color: #fff !important;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      border-color: transparent !important; color: #fff !important; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 
-    .cal-dots {
-      display: flex;
-      gap: 3px;
-      margin-top: 3px;
-      height: 5px;
-      justify-content: center;
-    }
+    .cal-dots { display: flex; gap: 3px; margin-top: 3px; height: 5px; justify-content: center; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); }
 
-    .dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-    }
-
-    .time-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
+    .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
     .time-field label {
-      display: block;
-      margin-top: 12px;
-      margin-bottom: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
+      display: block; margin-top: 12px; margin-bottom: 6px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
     }
-
-    .hint {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 9px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .hint { font-size: 13px; color: var(--text-secondary); margin-top: 9px; display: flex; align-items: center; gap: 6px; }
 
     .main-btn {
-      width: 100%;
-      min-height: 48px;
-      padding: 14px 16px;
-      margin-top: 20px;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-md);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      box-shadow: 0 8px 20px -4px var(--accent-blue-glow);
+      width: 100%; min-height: 48px; padding: 14px 16px; margin-top: 20px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6); color: #ffffff; border: none;
+      border-radius: var(--radius-md); font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+      cursor: pointer; box-shadow: 0 8px 20px -4px var(--accent-blue-glow);
       transition: transform 0.15s ease, filter 0.2s ease;
     }
+    .main-btn:active { transform: scale(0.98); }
 
-    .main-btn:active {
-      transform: scale(0.98);
-    }
-
-    .person-export-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
+    .person-export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .sub-export-btn {
-      min-height: 44px;
-      padding: 10px;
+      min-height: 44px; padding: 10px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-primary); border-radius: var(--radius-md); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .sub-export-btn:active { transform: scale(0.97); background: var(--surface-hover); }
+
+    .history { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 20px; }
+    .history-header { display: flex; justify-content: space-between; align-items: center; }
+        .clear-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text-primary);
-      border-radius: var(--radius-md);
-      font-size: 14px;
+      color: var(--text-secondary);
+      font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .sub-export-btn:active {
-      transform: scale(0.97);
-      background: var(--surface-hover);
-    }
-
-    .history {
-      margin-top: 26px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-    }
-
-    .history-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .clear-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
       min-height: 36px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: color 0.15s ease, background 0.15s ease;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-card);
+      transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
-
+    .clear-btn .clear-icon {
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+    .clear-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
     .clear-btn:active {
+      transform: scale(0.96);
       color: var(--weekend);
-      background: var(--surface);
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.12);
+    }
+    .clear-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-blue-glow);
     }
 
     .rates-details {
-      margin-top: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 13px;
+      margin-top: 12px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px 13px;
     }
-
     .rates-summary {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-      user-select: none;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 24px;
+      font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer;
+      user-select: none; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 24px;
     }
+    .rates-summary::-webkit-details-marker { display: none; }
+    .rates-summary::after { content: '▾'; font-size: 13px; opacity: 0.7; }
+    details[open] .rates-summary::after { content: '▴'; }
 
-    .rates-summary::-webkit-details-marker {
-      display: none;
-    }
+    .rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .rate-field label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+    .rate-field input { min-height: 40px; padding: 7px 9px; font-size: 16px; background: var(--bg-app); }
 
-    .rates-summary::after {
-      content: '▾';
-      font-size: 13px;
-      opacity: 0.7;
-    }
-
-    details[open] .rates-summary::after {
-      content: '▴';
-    }
-
-    .rates-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .rate-field label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .rate-field input {
-      min-height: 40px;
-      padding: 7px 9px;
-      font-size: 16px;
-      background: var(--bg-app);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 12px 14px; position: relative; overflow: hidden; box-shadow: var(--shadow-card);
     }
+    .stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent-blue); }
+    .stat-card.p2::before { background: var(--accent-teal); }
+    .stat-name { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+    .stat-val { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-top: 4px; }
+    .stat-pay { font-size: 15px; font-weight: 700; color: var(--money); margin-top: 4px; }
+    .stat-san { font-size: 11px; font-weight: 600; color: var(--san); margin-top: 4px; }
 
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--accent-blue);
-    }
-
-    .stat-card.p2::before {
-      background: var(--accent-teal);
-    }
-
-    .stat-name {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .stat-val {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-top: 4px;
-    }
-
-    .stat-pay {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--money);
-      margin-top: 4px;
-    }
-
-    .stat-san {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--san);
-      margin-top: 4px;
-    }
-
-    .history-list {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .history-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
     .history-empty {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-align: center;
-      padding: 18px 12px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
+      font-size: 13px; color: var(--text-muted); text-align: center; padding: 18px 12px;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-md);
     }
-
     .history-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 11px 13px;
-      border-radius: var(--radius-md);
-      border-left: 4px solid #3b82f6;
-      font-size: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); padding: 11px 13px;
+      border-radius: var(--radius-md); border-left: 4px solid #3b82f6; font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-
     .history-item.p1-day { border-left-color: #3b82f6; }
     .history-item.p1-night { border-left-color: #6366f1; }
     .history-item.p1-full { border-left-color: #a855f7; }
@@ -740,63 +346,48 @@
     .history-item.p2-night { border-left-color: #0ea5e9; }
     .history-item.p2-full { border-left-color: #10b981; }
 
-    .history-title {
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .history-meta {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .history-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .history-title { font-weight: 600; color: var(--text-primary); }
+    .history-meta { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+    .history-actions { display: flex; align-items: center; gap: 8px; }
     .reopen-link {
-      font-size: 12px;
-      color: #60a5fa;
-      background: rgba(59, 130, 246, 0.14);
-      padding: 7px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      white-space: nowrap;
-      font-weight: 600;
+      font-size: 12px; color: #60a5fa; background: rgba(59, 130, 246, 0.14);
+      padding: 7px 11px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-weight: 600;
     }
-
     .del-item-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 15px;
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      border-radius: 8px;
+      background: transparent; border: none; color: var(--text-muted); font-size: 15px;
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border-radius: 8px;
     }
+    .del-item-btn:active { color: var(--weekend); background: rgba(248, 113, 113, 0.14); }
 
-    .del-item-btn:active {
-      color: var(--weekend);
-      background: rgba(248, 113, 113, 0.14);
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      background: var(--bg-app); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 18px; width: 100%; max-width: 360px; box-shadow: var(--shadow-app);
+      transform: translateY(8px); transition: transform 0.2s ease;
+    }
+    .modal-backdrop.open .modal { transform: translateY(0); }
+    .modal h4 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+    .modal input {
+      width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: var(--radius-md); font-size: 16px; background: var(--surface); color: var(--text-primary);
+    }
+    .modal input:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px var(--accent-blue-glow); }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
+    .modal-btn {
+      min-height: 40px; padding: 8px 16px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text-primary);
+    }
+    .modal-btn.primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: transparent; color: #fff; }
+    .modal-btn:active { transform: scale(0.97); }
 
-
-    /* iPhone / iOS WebKit layout hardening */
     html { min-height: 100%; overflow-x: hidden; }
-    body {
-      min-height: 100vh;
-      min-height: 100svh;
-      min-height: 100dvh;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
-    }
+    body { min-height: 100vh; min-height: 100svh; min-height: 100dvh; overflow-x: hidden; overscroll-behavior-y: contain; }
     .app-container { min-width: 0; }
     .brand { min-width: 0; flex: 1 1 auto; }
     .brand h2 { min-width: 0; font-size: clamp(17px, 4.6vw, 20px); }
@@ -834,7 +425,17 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
     }
-
+        .app-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -911,7 +512,7 @@
     <div class="history">
       <div class="history-header">
         <h3>Сводка и история</h3>
-        <button type="button" class="clear-btn" onclick="clearHistory()">Очистить месяц</button>
+              <button type="button" class="clear-btn" onclick="clearHistory()" title="Удалить все смены за этот месяц">           <span class="clear-icon" aria-hidden="true">🗑</span>           <span>Очистить месяц</span>         </button>
       </div>
 
       <details class="rates-details">
@@ -934,6 +535,32 @@
 
       <div class="stats-grid" id="monthStats"></div>
       <div class="history-list" id="historyList"></div>
+    </div>
+
+    <div class="app-footer">О версии · Версия 0.7.5</div>
+  </div>
+
+  <!-- Модальное окно переименования -->
+  <div class="modal-backdrop" id="renameModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+      <h4 id="renameModalTitle">Переименовать сотрудника</h4>
+      <input type="text" id="renameInput" maxlength="40" autocomplete="off">
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" onclick="closeRenameModal()">Отмена</button>
+        <button type="button" class="modal-btn primary" onclick="confirmRename()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <h4 id="confirmModalTitle">Подтвердите действие</h4>
+      <p id="confirmModalText" style="margin:0 0 4px;font-size:14px;color:var(--text-secondary);line-height:1.45"></p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" onclick="closeConfirmModal()">Отмена</button>
+        <button type="button" class="modal-btn primary" id="confirmModalOk">ОК</button>
+      </div>
     </div>
   </div>
 
@@ -976,20 +603,25 @@
       }
     };
 
-    const now = new Date();
+    // Теперь "сейчас" вычисляется динамически, а не фиксируется при загрузке.
+    function getNow() { return new Date(); }
+
+    const initNow = getNow();
     const state = {
       currentPerson: 1,
       currentPreset: 'day',
-      selectedYear: now.getFullYear(),
-      selectedMonth: now.getMonth(),
-      selectedDay: now.getDate(),
-      viewYear: now.getFullYear(),
-      viewMonth: now.getMonth(),
+      selectedYear: initNow.getFullYear(),
+      selectedMonth: initNow.getMonth(),
+      selectedDay: initNow.getDate(),
+      viewYear: initNow.getFullYear(),
+      viewMonth: initNow.getMonth(),
       rates: { p1: 190, p2: 190, san: 10 }
     };
 
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const EXPORT_OPEN_DELAY_MS = 700;
 
     const pad2 = (n) => (n < 10 ? '0' + n : String(n));
     const makeDateStr = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
@@ -1042,10 +674,12 @@
     }
 
     function computeCurrentShiftInterval() {
+      // Синхронизируем выбранный день с просматриваемым месяцем.
+      const y = state.viewYear;
+      const m = state.viewMonth;
+      const d = Math.min(state.selectedDay, new Date(y, m + 1, 0).getDate());
       return computeShiftIntervalForDate(
-        state.selectedYear,
-        state.selectedMonth,
-        state.selectedDay,
+        y, m, d,
         document.getElementById('startTime').value || '08:00',
         document.getElementById('endTime').value || '20:00',
         state.currentPreset
@@ -1091,18 +725,81 @@
       document.getElementById('personNameDisplay2').textContent = PEOPLE[2].name;
     }
 
-    function renamePerson(event, id) {
-      event.stopPropagation();
+    /* ---------- Кастомные модальные окна ---------- */
+
+    let renameTargetId = null;
+    let confirmCallback = null;
+
+    function openRenameModal(id) {
+      renameTargetId = id;
+      const input = document.getElementById('renameInput');
+      input.value = PEOPLE[id].name;
+      document.getElementById('renameModal').classList.add('open');
+      setTimeout(() => { input.focus(); input.select(); }, 50);
+    }
+
+    function closeRenameModal() {
+      renameTargetId = null;
+      document.getElementById('renameModal').classList.remove('open');
+    }
+
+    function confirmRename() {
+      if (renameTargetId == null) return;
+      const id = renameTargetId;
       const defaultName = id === 1 ? 'Иван' : 'Ксюша';
-      const nextName = prompt('Введите новое имя сотрудника:', PEOPLE[id].name);
-      if (nextName === null) return;
-      const val = nextName.trim() || defaultName;
+      const val = (document.getElementById('renameInput').value || '').trim() || defaultName;
       PEOPLE[id].name = val;
       document.getElementById(`personNameDisplay${id}`).textContent = val;
       writeStorage(STORAGE_KEYS.people, PEOPLE);
+      closeRenameModal();
+      updateRateLabels();
       renderCalendar();
       renderHistory();
     }
+
+    function renamePerson(event, id) {
+      event.stopPropagation();
+      openRenameModal(id);
+    }
+
+    function openConfirmModal(text, onOk) {
+      confirmCallback = onOk;
+      document.getElementById('confirmModalText').textContent = text;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeConfirmModal() {
+      confirmCallback = null;
+      document.getElementById('confirmModal').classList.remove('open');
+    }
+
+    document.getElementById('confirmModalOk').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    // Закрытие по клику на фон и Escape
+    document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          if (backdrop.id === 'renameModal') closeRenameModal();
+          if (backdrop.id === 'confirmModal') closeConfirmModal();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('renameModal').classList.contains('open')) closeRenameModal();
+        if (document.getElementById('confirmModal').classList.contains('open')) closeConfirmModal();
+      }
+      if (e.key === 'Enter' && document.getElementById('renameModal').classList.contains('open')) {
+        confirmRename();
+      }
+    });
+
+    /* ---------- Ставки ---------- */
 
     function loadRates() {
       const saved = readStorage(STORAGE_KEYS.rates, null);
@@ -1132,6 +829,8 @@
       writeStorage(STORAGE_KEYS.rates, state.rates);
       renderHistory();
     }
+
+    /* ---------- Сотрудники и пресеты ---------- */
 
     function selectPerson(id) {
       state.currentPerson = id;
@@ -1177,6 +876,8 @@
       document.getElementById('durationHint').textContent = `⏱ Длительность: ${hours} ч ${suffix}`;
     }
 
+    /* ---------- Календарь ---------- */
+
     function buildSingleGoogleUrl(title, startDate, endDate) {
       const params = new URLSearchParams({
         action: 'TEMPLATE',
@@ -1198,7 +899,28 @@
       );
 
       if (existingIdx !== -1) {
-        history.splice(existingIdx, 1);
+        const existing = history[existingIdx];
+        if ((existing.preset || 'day') === state.currentPreset) {
+          // Тот же тип смены — удаляем.
+          history.splice(existingIdx, 1);
+        } else {
+          // Другой тип смены — заменяем.
+          const personName = PEOPLE[state.currentPerson].name;
+          const title = getAutoShiftTitle(state.currentPerson, state.currentPreset);
+          const startTime = document.getElementById('startTime').value || '08:00';
+          const endTime = document.getElementById('endTime').value || '20:00';
+          const interval = computeShiftIntervalForDate(y, m, d, startTime, endTime, state.currentPreset);
+          history[existingIdx] = {
+            personId: state.currentPerson,
+            personName,
+            preset: state.currentPreset,
+            title,
+            date: dateStr,
+            startTime,
+            endTime,
+            url: buildSingleGoogleUrl(title, interval.startDate, interval.endDate)
+          };
+        }
       } else {
         const personName = PEOPLE[state.currentPerson].name;
         const title = getAutoShiftTitle(state.currentPerson, state.currentPreset);
@@ -1216,9 +938,9 @@
           endTime,
           url: buildSingleGoogleUrl(title, interval.startDate, interval.endDate)
         });
-        history.sort((a, b) => a.date.localeCompare(b.date) || a.personId - b.personId);
       }
 
+      history.sort((a, b) => a.date.localeCompare(b.date) || (a.personId || 1) - (b.personId || 1));
       saveHistory(history);
       renderCalendar();
       renderHistory();
@@ -1235,11 +957,18 @@
     }
 
     function clearHistory() {
-      const prefix = getMonthPrefix(state.viewYear, state.viewMonth);
-      const remaining = getHistory().filter((item) => !(item && item.date && item.date.startsWith(prefix)));
-      saveHistory(remaining);
-      renderCalendar();
-      renderHistory();
+      const monthShifts = getMonthShifts();
+      if (!monthShifts.length) return;
+      openConfirmModal(
+        `Удалить все смены за ${MONTHS_RU[state.viewMonth]} ${state.viewYear}? Это действие нельзя отменить.`,
+        () => {
+          const prefix = getMonthPrefix(state.viewYear, state.viewMonth);
+          const remaining = getHistory().filter((item) => !(item && item.date && item.date.startsWith(prefix)));
+          saveHistory(remaining);
+          renderCalendar();
+          renderHistory();
+        }
+      );
     }
 
     function changeMonth(delta) {
@@ -1251,8 +980,14 @@
         state.viewMonth = 0;
         state.viewYear++;
       }
+      // Синхронизация выбранного дня с новым месяцем.
+      const daysInNewMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+      if (state.selectedDay > daysInNewMonth) state.selectedDay = daysInNewMonth;
+      state.selectedYear = state.viewYear;
+      state.selectedMonth = state.viewMonth;
       renderCalendar();
       renderHistory();
+      updateDurationHint();
     }
 
     function renderCalendar() {
@@ -1272,13 +1007,32 @@
       if (startWeekday < 0) startWeekday = 6;
 
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const now = getNow();
       const todayStr = makeDateStr(now.getFullYear(), now.getMonth(), now.getDate());
-      gridEl.innerHTML = '';
+
+      // Точечное обновление: переиспользуем существующие кнопки дней по data-date.
+      const existing = {};
+      gridEl.querySelectorAll('.cal-day[data-date]').forEach((el) => {
+        existing[el.dataset.date] = el;
+      });
+
+      const neededDates = new Set();
+      for (let d = 1; d <= daysInMonth; d++) {
+        neededDates.add(makeDateStr(viewYear, viewMonth, d));
+      }
+      // Удаляем лишние кнопки (другие месяцы).
+      Object.keys(existing).forEach((dateStr) => {
+        if (!neededDates.has(dateStr)) existing[dateStr].remove();
+      });
+
+      // Пересобираем сетку в правильном порядке: пустые + дни.
+      // Проще всего перестроить, но переиспользуя узлы по data-date.
+      const frag = document.createDocumentFragment();
 
       for (let i = 0; i < startWeekday; i++) {
         const empty = document.createElement('div');
         empty.className = 'cal-day empty';
-        gridEl.appendChild(empty);
+        frag.appendChild(empty);
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -1288,8 +1042,13 @@
         const s1 = dayShifts[1];
         const s2 = dayShifts[2];
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        let btn = existing[dateStr];
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.date = dateStr;
+          btn.onclick = () => toggleDayShift(viewYear, viewMonth, d);
+        }
 
         let cls = 'cal-day';
         if (weekday >= 5) cls += ' weekend';
@@ -1306,7 +1065,7 @@
         }
 
         btn.className = cls;
-
+        btn.innerHTML = '';
         const num = document.createElement('span');
         num.textContent = String(d);
         btn.appendChild(num);
@@ -1327,9 +1086,11 @@
           btn.appendChild(dots);
         }
 
-        btn.onclick = () => toggleDayShift(viewYear, viewMonth, d);
-        gridEl.appendChild(btn);
+        frag.appendChild(btn);
       }
+
+      gridEl.innerHTML = '';
+      gridEl.appendChild(frag);
 
       const monthShifts = getMonthShifts();
       const p1Count = monthShifts.filter((it) => (it.personId || 1) === 1).length;
@@ -1341,6 +1102,8 @@
       document.getElementById('exportP1Btn').textContent = `👨‍⚕️ ${PEOPLE[1].name} (${p1Count} см.)`;
       document.getElementById('exportP2Btn').textContent = `👩‍⚕️ ${PEOPLE[2].name} (${p2Count} см.)`;
     }
+
+    /* ---------- Статистика ---------- */
 
     function renderMonthStats(monthShifts) {
       const statsEl = document.getElementById('monthStats');
@@ -1355,11 +1118,8 @@
         const pid = item.personId === 2 ? 2 : 1;
         const [y, m, d] = item.date.split('-').map(Number);
         const interval = computeShiftIntervalForDate(
-          y,
-          m - 1,
-          d,
-          item.startTime,
-          item.endTime,
+          y, m - 1, d,
+          item.startTime, item.endTime,
           item.preset || 'day'
         );
 
@@ -1406,6 +1166,8 @@
         statsEl.appendChild(card);
       });
     }
+
+    /* ---------- История ---------- */
 
     function renderHistory() {
       const listEl = document.getElementById('historyList');
@@ -1459,18 +1221,22 @@
       });
     }
 
+    /* ---------- Экспорт ICS ---------- */
+
     function escapeIcsText(str) {
       const bs = String.fromCharCode(92);
       const nl = String.fromCharCode(10);
+      const cr = String.fromCharCode(13);
       return String(str || '')
         .split(bs).join(bs + bs)
         .split(';').join(bs + ';')
         .split(',').join(bs + ',')
+        .split(cr).join('')
         .split(nl).join(bs + 'n');
     }
 
     function buildIcsContent(shiftsList, calTitle) {
-      const stamp = `${formatGoogleDateLocal(new Date())}Z`;
+      const stamp = `${formatGoogleDateLocal(getNow())}Z`;
       const lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -1480,20 +1246,20 @@
         `X-WR-CALNAME:${escapeIcsText(calTitle)}`
       ];
 
-      shiftsList.forEach((item, idx) => {
+      shiftsList.forEach((item) => {
         const [y, m, d] = item.date.split('-').map(Number);
         const interval = computeShiftIntervalForDate(
-          y,
-          m - 1,
-          d,
-          item.startTime,
-          item.endTime,
+          y, m - 1, d,
+          item.startTime, item.endTime,
           item.preset || 'day'
         );
 
+        // Детерминированный UID — повторный экспорт обновляет событие, а не дублирует.
+        const uid = `shift-${item.date}-p${item.personId || 1}-${item.preset || 'day'}@shiftplanner.local`;
+
         lines.push(
           'BEGIN:VEVENT',
-          `UID:shift-${item.date}-p${item.personId || 1}-${idx}@shiftplanner.local`,
+          `UID:${uid}`,
           `DTSTAMP:${stamp}`,
           `DTSTART;TZID=Europe/Minsk:${formatGoogleDateLocal(interval.startDate)}`,
           `DTEND;TZID=Europe/Minsk:${formatGoogleDateLocal(interval.endDate)}`,
@@ -1510,7 +1276,6 @@
       const icsContent = buildIcsContent(shiftsList, calTitle);
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
 
-      // On iPhone prefer the native Share sheet: it can pass the .ics file to Calendar/Files.
       if (isIOS && typeof navigator.share === 'function' && typeof File === 'function') {
         try {
           const file = new File([blob], filename, { type: 'text/calendar' });
@@ -1520,7 +1285,6 @@
           }
         } catch (error) {
           if (error && error.name === 'AbortError') return;
-          // Continue to the Blob URL fallback if sharing is unavailable.
         }
       }
 
@@ -1533,14 +1297,16 @@
       link.click();
       link.remove();
 
-      // Keep the URL alive long enough for iOS to process the download.
       window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
     }
 
     function exportPersonMonth(personId) {
       const shifts = getMonthShifts().filter((it) => (it.personId || 1) === personId);
       if (!shifts.length) {
-        alert(`У сотрудника «${PEOPLE[personId].name}» за ${MONTHS_RU[state.viewMonth]} ${state.viewYear} смен пока нет.`);
+        openConfirmModal(
+          `У сотрудника «${PEOPLE[personId].name}» за ${MONTHS_RU[state.viewMonth]} ${state.viewYear} смен пока нет.`,
+          () => {}
+        );
         return;
       }
       const slug = personId === 1 ? 'ivan' : 'ksyusha';
@@ -1551,7 +1317,10 @@
     function exportMonthToGoogle() {
       const monthShifts = getMonthShifts();
       if (!monthShifts.length) {
-        alert(`За ${MONTHS_RU[state.viewMonth]} ${state.viewYear} пока не проставлено ни одной смены. Нажмите на нужные числа в календаре.`);
+        openConfirmModal(
+          `За ${MONTHS_RU[state.viewMonth]} ${state.viewYear} пока не проставлено ни одной смены. Нажмите на нужные числа в календаре.`,
+          () => {}
+        );
         return;
       }
 
@@ -1580,8 +1349,10 @@
 
       setTimeout(() => {
         window.open(['https://', 'calendar.', 'google.com', '/calendar/u/0/r/settings/export'].join(''), '_blank', 'noopener,noreferrer');
-      }, 500);
+      }, EXPORT_OPEN_DELAY_MS);
     }
+
+    /* ---------- Тема ---------- */
 
     function applyTheme(theme) {
       const isLight = theme === 'light';
@@ -1599,6 +1370,56 @@
       applyTheme(next);
     }
 
+    /* ---------- Самотесты ---------- */
+
+    function runSelfTests() {
+      const assert = (cond, msg) => {
+        if (!cond) console.error('[self-test] FAIL:', msg);
+      };
+
+      // 12-часовая дневная
+      const day = computeShiftIntervalForDate(2026, 0, 10, '09:00', '21:00', 'day');
+      assert(day.durationMin === 720, 'day duration 720');
+      assert(day.mode === 'same-day', 'day mode same-day');
+
+      // Ночная с переходом
+      const night = computeShiftIntervalForDate(2026, 0, 10, '21:00', '09:00', 'night');
+      assert(night.durationMin === 720, 'night duration 720');
+      assert(night.mode === 'overnight', 'night mode overnight');
+
+      // Суточная
+      const full = computeShiftIntervalForDate(2026, 0, 10, '09:00', '09:00', 'full');
+      assert(full.durationMin === 1440, 'full duration 1440');
+      assert(full.mode === '24h', 'full mode 24h');
+
+      // Сан.авиация
+      const san = computeShiftIntervalForDate(2026, 0, 10, '08:00', '08:00', 'san');
+      assert(san.durationMin === 1440, 'san duration 1440');
+      assert(san.mode === '24h', 'san mode 24h');
+
+      // Экранирование ICS
+      const esc = escapeIcsText('A;B,C\\D\nE\rF');
+      assert(esc === 'A\\;B\\,C\\\\D\\nEF', 'ics escape');
+
+      // Детерминированный UID
+      const ics1 = buildIcsContent([{
+        date: '2026-01-10', personId: 1, preset: 'day',
+        startTime: '09:00', endTime: '21:00', title: 'Иван — Дневная смена'
+      }], 'Test');
+      const ics2 = buildIcsContent([{
+        date: '2026-01-10', personId: 1, preset: 'day',
+        startTime: '09:00', endTime: '21:00', title: 'Иван — Дневная смена'
+      }], 'Test');
+      const uid1 = (ics1.match(/UID:([^\r\n]+)/) || [])[1];
+      const uid2 = (ics2.match(/UID:([^\r\n]+)/) || [])[1];
+      assert(uid1 && uid1 === uid2, 'deterministic UID');
+      assert(uid1 === 'shift-2026-01-10-p1-day@shiftplanner.local', 'UID format');
+
+      console.log('[self-test] done');
+    }
+
+    /* ---------- Инициализация ---------- */
+
     function initApp() {
       loadSavedPeople();
       loadRates();
@@ -1606,6 +1427,7 @@
       updateDurationHint();
       renderHistory();
       applyTheme(readStorage(STORAGE_KEYS.theme, 'dark'));
+      runSelfTests();
     }
 
     initApp();
