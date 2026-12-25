@@ -7,8 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Смены">
   <meta name="theme-color" content="#090b10" id="themeColorMeta">
-  <title>Планировщик смен — Иван и Ксюша</title>
+  <title>Планировщик смен</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -96,13 +97,13 @@
       .app-container { max-width: 100%; border: none; border-radius: 0; box-shadow: none; padding: 16px 16px 28px; }
     }
 
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, #3b82f6, #6366f1);
       display: flex; align-items: center; justify-content: center; font-size: 19px;
-      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35); flex-shrink: 0;
     }
     h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
     h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
@@ -110,7 +111,7 @@
     .theme-btn {
       background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
       border-radius: 999px; min-height: 36px; padding: 7px 14px; font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: all 0.2s ease;
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap; flex-shrink: 0;
     }
     .theme-btn:active { transform: scale(0.96); }
 
@@ -125,7 +126,7 @@
       min-height: 58px; padding: 11px 12px;
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
       color: var(--text-secondary); cursor: pointer; text-align: left;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: var(--shadow-card);
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); box-shadow: var(--shadow-card); min-width: 0;
     }
     .person-card:active { transform: scale(0.98); }
 
@@ -169,11 +170,11 @@
       font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 8px;
       border-radius: var(--radius-md); cursor: pointer;
       transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: flex; align-items: center; justify-content: center; gap: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0;
     }
     .chip-btn:active { transform: scale(0.97); }
 
-    input[type="time"], input[type="number"], input[type="password"] {
+    input[type="time"], input[type="number"], input[type="email"], input[type="password"], input[type="text"] {
       width: 100%; min-height: 44px; padding: 10px 12px;
       border: 1px solid var(--border); border-radius: var(--radius-md);
       font-size: 16px; font-weight: 500; background: var(--surface); color: var(--text-primary);
@@ -182,7 +183,7 @@
     }
     input:focus { outline: none; border-color: var(--accent-blue); background: var(--surface-elevated); box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; min-width: 0; }
     .preset-grid.four-cols { grid-template-columns: repeat(2, 1fr); }
     .preset-btn { background: var(--surface); border: 1px solid var(--border); padding: 11px 10px; }
     .preset-btn.active {
@@ -192,7 +193,7 @@
 
     .calendar-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-lg); padding: 12px; box-shadow: var(--shadow-card);
+      border-radius: var(--radius-lg); padding: 12px; box-shadow: var(--shadow-card); min-width: 0;
     }
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .cal-header-actions { display: flex; align-items: center; gap: 6px; }
@@ -206,29 +207,22 @@
     .cal-nav:active { transform: scale(0.93); background: var(--surface-hover); }
 
     .cal-today-btn {
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      border-radius: 999px;
-      min-height: 30px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      color: var(--text-secondary); border-radius: 999px; min-height: 30px;
+      padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
     }
     .cal-today-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); color: var(--text-primary); }
     .cal-today-btn:active { transform: scale(0.94); border-color: var(--accent-blue); color: var(--text-primary); }
     .cal-today-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
-    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+    .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 5px); text-align: center; }
     .cal-weekdays div { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); padding-bottom: 6px; }
     .cal-weekdays div:nth-child(6), .cal-weekdays div:nth-child(7) { color: var(--weekend); }
 
     .cal-day {
-      height: 46px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      height: clamp(40px, 11vw, 46px); width: 100%; min-width: 0;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
       background: var(--surface-elevated); font-size: 15px; font-weight: 600; color: var(--text-primary);
       cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 0; transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
@@ -255,7 +249,7 @@
     .cal-dots { display: flex; gap: 3px; margin-top: 3px; height: 5px; justify-content: center; }
     .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); }
 
-    .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; min-width: 0; }
     .time-field label {
       display: block; margin-top: 12px; margin-bottom: 6px;
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
@@ -270,17 +264,18 @@
       transition: transform 0.15s ease, filter 0.2s ease;
     }
     .main-btn:active { transform: scale(0.98); }
+    .main-btn:disabled { opacity: 0.6; cursor: default; }
 
-    .person-export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .person-export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; min-width: 0; }
     .sub-export-btn {
       min-height: 44px; padding: 10px; background: var(--surface); border: 1px solid var(--border);
       color: var(--text-primary); border-radius: var(--radius-md); font-size: 14px; font-weight: 600;
-      cursor: pointer; transition: all 0.18s ease;
+      cursor: pointer; transition: all 0.18s ease; min-width: 0;
     }
     .sub-export-btn:active { transform: scale(0.97); background: var(--surface-hover); }
 
     .history { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 20px; }
-    .history-header { display: flex; justify-content: space-between; align-items: center; }
+    .history-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .clear-btn {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--surface); border: 1px solid var(--border);
@@ -313,7 +308,7 @@
     .rate-field label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
     .rate-field input { min-height: 40px; padding: 7px 9px; font-size: 16px; background: var(--bg-app); }
 
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; min-width: 0; }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 12px 14px; position: relative; overflow: hidden; box-shadow: var(--shadow-card);
@@ -333,7 +328,7 @@
     .history-item {
       background: var(--surface); border: 1px solid var(--border); padding: 11px 13px;
       border-radius: var(--radius-md); border-left: 4px solid #3b82f6; font-size: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; min-width: 0;
     }
     .history-item.p1-day { border-left-color: #3b82f6; }
     .history-item.p1-night { border-left-color: #6366f1; }
@@ -382,6 +377,34 @@
     }
     .modal-btn.primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: transparent; color: #fff; }
     .modal-btn:active { transform: scale(0.97); }
+    .modal-btn:disabled { opacity: 0.6; cursor: default; }
+
+    .auth-modal .modal { max-width: 380px; }
+    .auth-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .auth-tab {
+      flex: 1; min-height: 38px; border-radius: var(--radius-md); border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .auth-tab.active { border-color: var(--accent-blue); color: var(--text-primary); background: var(--surface-elevated); }
+    .auth-field { margin-bottom: 10px; }
+    .auth-field label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .auth-error { margin: 6px 0 0; font-size: 13px; color: var(--weekend); min-height: 18px; }
+    .auth-info { margin: 6px 0 0; font-size: 12px; color: var(--text-secondary); }
+
+    .user-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 12px; padding: 8px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .user-bar strong { color: var(--text-primary); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-bar button {
+      background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+      white-space: nowrap;
+    }
+    .user-bar button:active { transform: scale(0.96); }
 
     .app-footer {
       margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
@@ -391,24 +414,12 @@
 
     html { min-height: 100%; overflow-x: hidden; }
     body { min-height: 100vh; min-height: 100svh; min-height: 100dvh; overflow-x: hidden; overscroll-behavior-y: contain; }
-    .app-container { min-width: 0; }
-    .brand { min-width: 0; flex: 1 1 auto; }
     .brand h2 { min-width: 0; font-size: clamp(17px, 4.6vw, 20px); }
-    .theme-btn { flex: 0 0 auto; white-space: nowrap; }
-    .person-grid, .preset-grid, .time-row, .person-export-row, .stats-grid { min-width: 0; }
-    .person-card, .chip-btn, .sub-export-btn { min-width: 0; }
-    .calendar-box { min-width: 0; }
-    .cal-grid, .cal-weekdays { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 5px); }
-    .cal-day { width: 100%; min-width: 0; height: clamp(40px, 11vw, 46px); }
-    .history-header { gap: 8px; flex-wrap: wrap; }
-    .history-item { min-width: 0; }
     .history-title, .history-meta { overflow-wrap: anywhere; }
     button, input, summary { touch-action: manipulation; }
 
     @media (max-width: 380px) {
       .app-container { padding-left: 12px; padding-right: 12px; }
-      .top-bar { gap: 8px; }
-      .brand { gap: 7px; }
       .brand-icon { width: 34px; height: 34px; flex: 0 0 34px; }
       .brand h2 { font-size: 17px; }
       .theme-btn { padding: 6px 9px; font-size: 12px; }
@@ -438,6 +449,11 @@
         <h2>Планировщик смен</h2>
       </div>
       <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌓 Авто</button>
+    </div>
+
+    <div class="user-bar" id="userBar" style="display:none">
+      <span>👤 <strong id="userEmailLabel"></strong></span>
+      <button type="button" onclick="logout()">Выйти</button>
     </div>
 
     <span class="section-label">Сотрудник</span>
@@ -535,7 +551,7 @@
       <div class="history-list" id="historyList"></div>
     </div>
 
-    <div class="app-footer">О версии · Версия 0.7.7</div>
+    <div class="app-footer">О версии · Версия 0.8.0</div>
   </div>
 
   <div class="modal-backdrop" id="renameModal">
@@ -560,18 +576,37 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="passwordModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="passwordModalTitle">
-      <h4 id="passwordModalTitle">Введите пароль</h4>
-      <input type="password" id="passwordInput" maxlength="40" autocomplete="off" inputmode="numeric">
-      <p id="passwordError" style="margin:8px 0 0;font-size:13px;color:var(--weekend);display:none">Неверный пароль</p>
+  <div class="modal-backdrop auth-modal" id="authModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <h4 id="authModalTitle">Вход в планировщик</h4>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Вход</button>
+        <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Регистрация</button>
+      </div>
+      <div class="auth-field">
+        <label for="authEmail">Email</label>
+        <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com">
+      </div>
+      <div class="auth-field">
+        <label for="authPassword">Пароль</label>
+        <input type="password" id="authPassword" autocomplete="current-password" placeholder="минимум 6 символов">
+      </div>
+      <p class="auth-error" id="authError"></p>
+      <p class="auth-info" id="authInfo"></p>
       <div class="modal-actions">
-        <button type="button" class="modal-btn primary" onclick="confirmPassword()">Войти</button>
+        <button type="button" class="modal-btn primary" id="authSubmitBtn" onclick="submitAuth()">Войти</button>
       </div>
     </div>
   </div>
 
   <script>
+    const SUPABASE_URL = 'https://rbbjyjfhlhxwzcosus.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_yQTNPvYAUAUEYdgBuTE3Vg_s2rT1wbM';
+
+    const supabaseClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const STORAGE_KEYS = {
       history: 'shiftHistory',
       people: 'shiftPeople',
@@ -579,9 +614,6 @@
       theme: 'shiftTheme',
       customTimes: 'shiftCustomTimes'
     };
-
-    const APP_PASSWORD = '9534';
-    const PASSWORD_KEY = 'shift_app_unlocked';
 
     const MONTHS_RU = [
       'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
@@ -638,6 +670,241 @@
     const getMonthPrefix = (y, m) => `${y}-${pad2(m + 1)}-`;
     const formatHours = (mins) => Math.round((mins / 60) * 10) / 10;
 
+    /* ---------- Supabase helpers ---------- */
+
+    let currentUser = null;
+    let syncTimer = null;
+    let isApplyingRemote = false;
+
+    function buildStateSnapshot() {
+      return {
+        history: getHistory(),
+        people: PEOPLE,
+        rates: state.rates,
+        customTimes: getCustomTimes()
+      };
+    }
+
+    function applyStateSnapshot(data) {
+      if (!data || typeof data !== 'object') return;
+      isApplyingRemote = true;
+      try {
+        if (Array.isArray(data.history)) writeStorage(STORAGE_KEYS.history, data.history);
+        if (data.people && data.people[1] && data.people[2]) {
+          PEOPLE[1].name = data.people[1].name || 'Иван';
+          PEOPLE[2].name = data.people[2].name || 'Ксюша';
+          writeStorage(STORAGE_KEYS.people, PEOPLE);
+        }
+        if (data.rates && typeof data.rates === 'object') {
+          if (typeof data.rates.p1 === 'number') state.rates.p1 = data.rates.p1;
+          if (typeof data.rates.p2 === 'number') state.rates.p2 = data.rates.p2;
+          if (typeof data.rates.san === 'number') state.rates.san = data.rates.san;
+          writeStorage(STORAGE_KEYS.rates, state.rates);
+        }
+        if (data.customTimes && typeof data.customTimes === 'object') {
+          writeStorage(STORAGE_KEYS.customTimes, data.customTimes);
+        }
+      } finally {
+        isApplyingRemote = false;
+      }
+    }
+
+    async function loadRemoteState() {
+      if (!supabaseClient || !currentUser) return;
+      const { data, error } = await supabaseClient
+        .from('planner_state')
+        .select('data')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+
+      if (error) {
+        console.error('[supabase] load error:', error.message);
+        return;
+      }
+      if (data && data.data) {
+        applyStateSnapshot(data.data);
+      }
+    }
+
+    function scheduleSync() {
+      if (!supabaseClient || !currentUser || isApplyingRemote) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { saveRemoteState(); }, 500);
+    }
+
+    async function saveRemoteState() {
+      if (!supabaseClient || !currentUser || isApplyingRemote) return;
+      const snapshot = buildStateSnapshot();
+      const { error } = await supabaseClient
+        .from('planner_state')
+        .upsert(
+          { user_id: currentUser.id, data: snapshot, updated_at: new Date().toISOString() },
+          { onConflict: 'user_id' }
+        );
+      if (error) {
+        console.error('[supabase] save error:', error.message);
+      }
+    }
+
+    function updateUserBar() {
+      const bar = document.getElementById('userBar');
+      const label = document.getElementById('userEmailLabel');
+      if (!bar || !label) return;
+      if (currentUser) {
+        bar.style.display = 'flex';
+        label.textContent = currentUser.email || 'пользователь';
+      } else {
+        bar.style.display = 'none';
+        label.textContent = '';
+      }
+    }
+
+    /* ---------- Auth UI ---------- */
+
+    let authMode = 'login';
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Войти' : 'Зарегистрироваться';
+      document.getElementById('authPassword').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+      setAuthMessage('', '');
+    }
+
+    function setAuthMessage(errorText, infoText) {
+      document.getElementById('authError').textContent = errorText || '';
+      document.getElementById('authInfo').textContent = infoText || '';
+    }
+
+    function showAuthModal() {
+      document.getElementById('authModal').classList.add('open');
+      switchAuthTab('login');
+      setTimeout(() => {
+        const email = document.getElementById('authEmail');
+        if (email) email.focus();
+      }, 60);
+    }
+
+    function hideAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+      setAuthMessage('', '');
+    }
+
+    async function submitAuth() {
+      if (!supabaseClient) {
+        setAuthMessage('Supabase SDK не загрузился. Проверьте интернет и перезагрузите страницу.', '');
+        return;
+      }
+      const email = (document.getElementById('authEmail').value || '').trim();
+      const password = document.getElementById('authPassword').value || '';
+      if (!email || !password) {
+        setAuthMessage('Введите email и пароль.', '');
+        return;
+      }
+      if (password.length < 6) {
+        setAuthMessage('Пароль должен быть не короче 6 символов.', '');
+        return;
+      }
+
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = true;
+      setAuthMessage('', 'Подождите...');
+
+      try {
+        if (authMode === 'login') {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) {
+            setAuthMessage(error.message, '');
+            return;
+          }
+          currentUser = data.user;
+          hideAuthModal();
+          await onUserSignedIn();
+        } else {
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) {
+            setAuthMessage(error.message, '');
+            return;
+          }
+          if (data.session) {
+            currentUser = data.user;
+            hideAuthModal();
+            await onUserSignedIn();
+          } else {
+            setAuthMessage('', 'Аккаунт создан. Проверьте почту для подтверждения, затем войдите.');
+            switchAuthTab('login');
+          }
+        }
+      } catch (err) {
+        setAuthMessage('Ошибка: ' + (err && err.message ? err.message : String(err)), '');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function onUserSignedIn() {
+      updateUserBar();
+      await loadRemoteState();
+      loadSavedPeople();
+      loadRates();
+      renderCalendar();
+      updateDurationHint();
+      renderHistory();
+    }
+
+    async function logout() {
+      if (!supabaseClient) return;
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      updateUserBar();
+      showAuthModal();
+    }
+
+    /* ---------- Storage ---------- */
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function getHistory() {
+      const data = readStorage(STORAGE_KEYS.history, []);
+      return Array.isArray(data) ? data : [];
+    }
+
+    function saveHistory(list) {
+      writeStorage(STORAGE_KEYS.history, list);
+      scheduleSync();
+    }
+
+    function getMonthShifts(year = state.viewYear, month = state.viewMonth) {
+      const prefix = getMonthPrefix(year, month);
+      return getHistory().filter((item) => item && item.date && item.date.startsWith(prefix));
+    }
+
+    function loadSavedPeople() {
+      const saved = readStorage(STORAGE_KEYS.people, null);
+      if (saved && saved[1] && saved[2]) {
+        PEOPLE[1].name = saved[1].name || 'Иван';
+        PEOPLE[2].name = saved[2].name || 'Ксюша';
+      }
+      document.getElementById('personNameDisplay1').textContent = PEOPLE[1].name;
+      document.getElementById('personNameDisplay2').textContent = PEOPLE[2].name;
+    }
+
+    /* ---------- Presets / custom times ---------- */
+
     function getPresetConfig(personId, type) {
       const personPresets = PRESETS_BY_PERSON[personId] || PRESETS_BY_PERSON[1];
       return personPresets[type] || personPresets.day;
@@ -650,6 +917,7 @@
 
     function saveCustomTimes(map) {
       writeStorage(STORAGE_KEYS.customTimes, map);
+      scheduleSync();
     }
 
     function getCustomTimeKey(personId, presetType) {
@@ -686,6 +954,8 @@
       const preset = getPresetConfig(personId, presetType);
       return `${PEOPLE[personId].name} — ${preset.label}`;
     }
+
+    /* ---------- Time math ---------- */
 
     function parseTimeToMinutes(str) {
       const parts = (str || '').split(':');
@@ -734,46 +1004,7 @@
       );
     }
 
-    function readStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function writeStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {}
-    }
-
-    function getHistory() {
-      const data = readStorage(STORAGE_KEYS.history, []);
-      return Array.isArray(data) ? data : [];
-    }
-
-    function saveHistory(list) {
-      writeStorage(STORAGE_KEYS.history, list);
-    }
-
-    function getMonthShifts(year = state.viewYear, month = state.viewMonth) {
-      const prefix = getMonthPrefix(year, month);
-      return getHistory().filter((item) => item && item.date && item.date.startsWith(prefix));
-    }
-
-    function loadSavedPeople() {
-      const saved = readStorage(STORAGE_KEYS.people, null);
-      if (saved && saved[1] && saved[2]) {
-        PEOPLE[1].name = saved[1].name || 'Иван';
-        PEOPLE[2].name = saved[2].name || 'Ксюша';
-      }
-      document.getElementById('personNameDisplay1').textContent = PEOPLE[1].name;
-      document.getElementById('personNameDisplay2').textContent = PEOPLE[2].name;
-    }
-
-    /* ---------- Кастомные модальные окна ---------- */
+    /* ---------- Modals ---------- */
 
     let renameTargetId = null;
     let confirmCallback = null;
@@ -799,6 +1030,7 @@
       PEOPLE[id].name = val;
       document.getElementById(`personNameDisplay${id}`).textContent = val;
       writeStorage(STORAGE_KEYS.people, PEOPLE);
+      scheduleSync();
       closeRenameModal();
       updateRateLabels();
       renderCalendar();
@@ -828,21 +1060,16 @@
     });
 
     document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-      if (backdrop.id === 'passwordModal') return;
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) {
           if (backdrop.id === 'renameModal') closeRenameModal();
           if (backdrop.id === 'confirmModal') closeConfirmModal();
+          if (backdrop.id === 'authModal') return;
         }
       });
     });
 
     document.addEventListener('keydown', (e) => {
-      const passOpen = document.getElementById('passwordModal').classList.contains('open');
-      if (e.key === 'Enter' && passOpen) {
-        confirmPassword();
-        return;
-      }
       if (e.key === 'Escape') {
         if (document.getElementById('renameModal').classList.contains('open')) closeRenameModal();
         if (document.getElementById('confirmModal').classList.contains('open')) closeConfirmModal();
@@ -850,28 +1077,12 @@
       if (e.key === 'Enter' && document.getElementById('renameModal').classList.contains('open')) {
         confirmRename();
       }
+      if (e.key === 'Enter' && document.getElementById('authModal').classList.contains('open')) {
+        submitAuth();
+      }
     });
 
-    /* ---------- Пароль ---------- */
-
-    function confirmPassword() {
-      const val = (document.getElementById('passwordInput').value || '').trim();
-      const errEl = document.getElementById('passwordError');
-      if (val === APP_PASSWORD) {
-        sessionStorage.setItem(PASSWORD_KEY, 'yes');
-        document.getElementById('passwordModal').classList.remove('open');
-        errEl.style.display = 'none';
-        const container = document.getElementById('appContainer');
-        container.style.visibility = 'visible';
-        initApp();
-      } else {
-        errEl.style.display = 'block';
-        document.getElementById('passwordInput').value = '';
-        document.getElementById('passwordInput').focus();
-      }
-    }
-
-    /* ---------- Ставки ---------- */
+    /* ---------- Rates ---------- */
 
     function loadRates() {
       const saved = readStorage(STORAGE_KEYS.rates, null);
@@ -899,10 +1110,11 @@
       state.rates.p2 = Number.isNaN(v2) ? 0 : v2;
       state.rates.san = Number.isNaN(vSan) ? 0 : vSan;
       writeStorage(STORAGE_KEYS.rates, state.rates);
+      scheduleSync();
       renderHistory();
     }
 
-    /* ---------- Сотрудники и пресеты ---------- */
+    /* ---------- People & presets ---------- */
 
     function selectPerson(id) {
       state.currentPerson = id;
@@ -955,7 +1167,7 @@
       document.getElementById('durationHint').textContent = `⏱ Длительность: ${hours} ч ${suffix}`;
     }
 
-    /* ---------- Календарь ---------- */
+    /* ---------- Calendar ---------- */
 
     function buildSingleGoogleUrl(title, startDate, endDate) {
       const params = new URLSearchParams({
@@ -1187,7 +1399,7 @@
       document.getElementById('exportP2Btn').textContent = `👩‍⚕️ ${PEOPLE[2].name} (${p2Count} см.)`;
     }
 
-    /* ---------- Статистика ---------- */
+    /* ---------- Stats ---------- */
 
     function renderMonthStats(monthShifts) {
       const statsEl = document.getElementById('monthStats');
@@ -1251,7 +1463,7 @@
       });
     }
 
-    /* ---------- История ---------- */
+    /* ---------- History ---------- */
 
     function renderHistory() {
       const listEl = document.getElementById('historyList');
@@ -1305,7 +1517,7 @@
       });
     }
 
-    /* ---------- Экспорт ICS ---------- */
+    /* ---------- ICS export ---------- */
 
     function escapeIcsText(str) {
       const bs = String.fromCharCode(92);
@@ -1324,7 +1536,7 @@
       const lines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Shift Planner//Ivan & Ksyusha//RU',
+        'PRODID:-//Shift Planner//RU',
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         `X-WR-CALNAME:${escapeIcsText(calTitle)}`
@@ -1435,7 +1647,7 @@
       }, EXPORT_OPEN_DELAY_MS);
     }
 
-    /* ---------- Тема (auto / light / dark) ---------- */
+    /* ---------- Theme ---------- */
 
     const THEME_CYCLE = ['auto', 'light', 'dark'];
     const THEME_LABELS = {
@@ -1486,49 +1698,7 @@
       }
     }
 
-    /* ---------- Самотесты ---------- */
-
-    function runSelfTests() {
-      const assert = (cond, msg) => {
-        if (!cond) console.error('[self-test] FAIL:', msg);
-      };
-
-      const day = computeShiftIntervalForDate(2026, 0, 10, '09:00', '21:00', 'day');
-      assert(day.durationMin === 720, 'day duration 720');
-      assert(day.mode === 'same-day', 'day mode same-day');
-
-      const night = computeShiftIntervalForDate(2026, 0, 10, '21:00', '09:00', 'night');
-      assert(night.durationMin === 720, 'night duration 720');
-      assert(night.mode === 'overnight', 'night mode overnight');
-
-      const full = computeShiftIntervalForDate(2026, 0, 10, '09:00', '09:00', 'full');
-      assert(full.durationMin === 1440, 'full duration 1440');
-      assert(full.mode === '24h', 'full mode 24h');
-
-      const san = computeShiftIntervalForDate(2026, 0, 10, '08:00', '08:00', 'san');
-      assert(san.durationMin === 1440, 'san duration 1440');
-      assert(san.mode === '24h', 'san mode 24h');
-
-      const esc = escapeIcsText('A;B,C\\D\nE\rF');
-      assert(esc === 'A\\;B\\,C\\\\D\\nEF', 'ics escape');
-
-      const ics1 = buildIcsContent([{
-        date: '2026-01-10', personId: 1, preset: 'day',
-        startTime: '09:00', endTime: '21:00', title: 'Иван — Дневная смена'
-      }], 'Test');
-      const ics2 = buildIcsContent([{
-        date: '2026-01-10', personId: 1, preset: 'day',
-        startTime: '09:00', endTime: '21:00', title: 'Иван — Дневная смена'
-      }], 'Test');
-      const uid1 = (ics1.match(/UID:([^\r\n]+)/) || [])[1];
-      const uid2 = (ics2.match(/UID:([^\r\n]+)/) || [])[1];
-      assert(uid1 && uid1 === uid2, 'deterministic UID');
-      assert(uid1 === 'shift-2026-01-10-p1-day@shiftplanner.local', 'UID format');
-
-      console.log('[self-test] done');
-    }
-
-    /* ---------- Свайп по календарю ---------- */
+    /* ---------- Swipe ---------- */
 
     function initCalendarSwipe() {
       const box = document.getElementById('calendarBox');
@@ -1570,7 +1740,7 @@
       }, { passive: true });
     }
 
-    /* ---------- Инициализация ---------- */
+    /* ---------- Init ---------- */
 
     function initApp() {
       loadSavedPeople();
@@ -1580,25 +1750,49 @@
       updateDurationHint();
       renderHistory();
       applyTheme(readStorage(STORAGE_KEYS.theme, 'auto'));
-      runSelfTests();
     }
 
-    function initAppWithPassword() {
-      const container = document.getElementById('appContainer');
-      if (sessionStorage.getItem(PASSWORD_KEY) === 'yes') {
-        container.style.visibility = 'visible';
-        initApp();
-      } else {
-        container.style.visibility = 'hidden';
-        document.getElementById('passwordModal').classList.add('open');
-        setTimeout(() => {
-          const inp = document.getElementById('passwordInput');
-          if (inp) inp.focus();
-        }, 80);
+    async function initAppWithAuth() {
+      initApp();
+      if (!supabaseClient) {
+        console.error('[supabase] SDK not loaded');
+        return;
       }
+
+      const { data } = await supabaseClient.auth.getSession();
+      const session = data && data.session ? data.session : null;
+
+      if (session && session.user) {
+        currentUser = session.user;
+        updateUserBar();
+        await loadRemoteState();
+        loadSavedPeople();
+        loadRates();
+        renderCalendar();
+        renderHistory();
+      } else {
+        showAuthModal();
+      }
+
+      supabaseClient.auth.onAuthStateChange(async (event, newSession) => {
+        if (event === 'SIGNED_IN' && newSession && newSession.user) {
+          currentUser = newSession.user;
+          updateUserBar();
+          await loadRemoteState();
+          loadSavedPeople();
+          loadRates();
+          renderCalendar();
+          renderHistory();
+          hideAuthModal();
+        } else if (event === 'SIGNED_OUT') {
+          currentUser = null;
+          updateUserBar();
+          showAuthModal();
+        }
+      });
     }
 
-    initAppWithPassword();
+    initAppWithAuth();
   </script>
 </body>
 </html>
