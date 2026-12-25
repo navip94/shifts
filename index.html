@@ -199,7 +199,7 @@
     .add-person-tile .caption { font-size: 9px; line-height: 1.1; text-align: center; }
     .add-person-tile[hidden] { display: none; }
 
-    /* ---------- Типы смен: единая сетка 2 колонки ---------- */
+    /* ---------- Типы смен: сетка 2 колонки ---------- */
 
     .preset-grid {
       display: grid;
@@ -299,9 +299,9 @@
     .add-preset-tile .caption { font-size: 9px; line-height: 1.1; text-align: center; }
     .add-preset-tile[hidden] { display: none; }
 
-    /* ---------- Поля ввода времени ---------- */
+    /* ---------- Поля ввода ---------- */
 
-    input[type="time"], input[type="number"], input[type="text"] {
+    input[type="number"], input[type="text"] {
       width: 100%; min-height: 44px; padding: 10px 12px;
       border: 1px solid var(--border); border-radius: var(--radius-md);
       font-size: 16px; font-weight: 500; background: var(--surface); color: var(--text-primary);
@@ -309,6 +309,160 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     input:focus { outline: none; border-color: var(--accent-blue); background: var(--surface-elevated); box-shadow: 0 0 0 3px var(--accent-blue-glow); }
+
+    /* ---------- Время: кастомная кнопка + пикер ---------- */
+
+    .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; min-width: 0; }
+    .time-field label {
+      display: block; margin-top: 12px; margin-bottom: 6px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
+    }
+    .hint { font-size: 13px; color: var(--text-secondary); margin-top: 9px; display: flex; align-items: center; gap: 6px; }
+
+    .time-display {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.12s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-display:active { transform: scale(0.985); }
+    .time-display:focus-visible {
+      outline: none;
+      border-color: var(--accent-blue);
+      background: var(--surface-elevated);
+      box-shadow: 0 0 0 3px var(--accent-blue-glow);
+    }
+    .time-display .time-icon {
+      font-size: 14px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .time-picker-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1100;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .time-picker-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .time-picker-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-app);
+      border: 1px solid var(--border-strong);
+      border-bottom: none;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.45);
+      transform: translateY(24px);
+      transition: transform 0.22s ease;
+    }
+    .time-picker-backdrop.open .time-picker-sheet { transform: translateY(0); }
+
+    .time-picker-handle {
+      width: 40px; height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+
+    .time-picker-title {
+      font-size: 14px; font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 10px;
+      text-align: center;
+    }
+
+    .time-picker-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .time-picker-col {
+      position: relative;
+      height: 176px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+    }
+    .time-picker-col::-webkit-scrollbar { display: none; }
+
+    .time-picker-col::before,
+    .time-picker-col::after {
+      content: '';
+      position: sticky;
+      left: 0; right: 0;
+      display: block;
+      height: 70px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .time-picker-col::before {
+      top: 0;
+      background: linear-gradient(var(--surface), transparent);
+    }
+    .time-picker-col::after {
+      bottom: 0;
+      background: linear-gradient(transparent, var(--surface));
+    }
+
+    .time-picker-item {
+      height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 600;
+      color: var(--text-secondary);
+      scroll-snap-align: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-picker-item:hover { color: var(--text-primary); }
+    .time-picker-item.selected {
+      color: var(--accent-blue);
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .time-picker-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .time-picker-btn {
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 14px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .time-picker-btn:active { transform: scale(0.97); }
+    .time-picker-btn.primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: transparent;
+      color: #fff;
+    }
 
     /* ---------- Календарь ---------- */
 
@@ -371,16 +525,7 @@
     .cal-dots { display: flex; gap: 3px; margin-top: 3px; height: 5px; justify-content: center; }
     .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); }
 
-    /* ---------- Время ---------- */
-
-    .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; min-width: 0; }
-    .time-field label {
-      display: block; margin-top: 12px; margin-bottom: 6px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
-    }
-    .hint { font-size: 13px; color: var(--text-secondary); margin-top: 9px; display: flex; align-items: center; gap: 6px; }
-
-    /* ---------- Экспорт / кнопки ---------- */
+    /* ---------- Кнопки экспорта ---------- */
 
     .main-btn {
       width: 100%; min-height: 48px; padding: 14px 16px; margin-top: 20px;
@@ -508,11 +653,7 @@
     .modal-btn.primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: transparent; color: #fff; }
     .modal-btn:active { transform: scale(0.97); }
 
-    .modal-options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .modal-options { display: flex; flex-direction: column; gap: 8px; }
     .modal-option-btn {
       width: 100%;
       min-height: 44px;
@@ -530,10 +671,7 @@
       gap: 10px;
       transition: all 0.15s ease;
     }
-    .modal-option-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-    }
+    .modal-option-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
     .modal-option-btn:active { transform: scale(0.98); }
 
     .app-footer {
@@ -616,31 +754,26 @@
 
     <span class="section-label">Тип смены</span>
     <div class="preset-grid" id="presetGrid">
-      <!-- Дневная -->
       <div class="preset-slot" data-type="day">
         <button type="button" class="preset-btn active" data-type="day" onclick="applyPreset('day')">☀️ Дневная</button>
         <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'day')">➖</button>
       </div>
 
-      <!-- Ночная -->
       <div class="preset-slot" data-type="night">
         <button type="button" class="preset-btn" data-type="night" onclick="applyPreset('night')">🌙 Ночная</button>
         <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'night')">➖</button>
       </div>
 
-      <!-- Суточная -->
       <div class="preset-slot" data-type="full">
         <button type="button" class="preset-btn" data-type="full" onclick="applyPreset('full')">🔄 Суточная</button>
         <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'full')">➖</button>
       </div>
 
-      <!-- Сан. авиация (скрыта по умолчанию) -->
       <div class="preset-slot" data-type="san" hidden>
         <button type="button" class="preset-btn" id="sanPresetBtn" data-type="san" onclick="applyPreset('san')">🚁 Сан. авиация</button>
         <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'san')">➖</button>
       </div>
 
-      <!-- Плитка добавления скрытых типов -->
       <div class="preset-slot" id="addPresetSlot">
         <button type="button" class="add-preset-tile" id="addPresetBtn" onclick="openAddPresetModal()" title="Добавить тип смены">
           <span class="plus" aria-hidden="true">➕</span>
@@ -651,12 +784,18 @@
 
     <div class="time-row">
       <div class="time-field">
-        <label for="startTime">Начало</label>
-        <input type="time" id="startTime" value="09:00" oninput="onTimeInput()">
+        <label>Начало</label>
+        <button type="button" class="time-display" id="startTimeBtn" onclick="openTimePicker('start')">
+          <span id="startTimeLabel">09:00</span>
+          <span class="time-icon" aria-hidden="true">🕒</span>
+        </button>
       </div>
       <div class="time-field">
-        <label for="endTime">Конец</label>
-        <input type="time" id="endTime" value="21:00" oninput="onTimeInput()">
+        <label>Конец</label>
+        <button type="button" class="time-display" id="endTimeBtn" onclick="openTimePicker('end')">
+          <span id="endTimeLabel">21:00</span>
+          <span class="time-icon" aria-hidden="true">🕒</span>
+        </button>
       </div>
     </div>
     <div class="hint" id="durationHint">⏱ Длительность: 12 ч (в пределах одних суток)</div>
@@ -721,7 +860,6 @@
     </div>
   </div>
 
-  <!-- Модалка переименования -->
   <div class="modal-backdrop" id="renameModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
       <h4 id="renameModalTitle">Переименовать сотрудника</h4>
@@ -733,7 +871,6 @@
     </div>
   </div>
 
-  <!-- Модалка подтверждения -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
       <h4 id="confirmModalTitle">Подтвердите действие</h4>
@@ -745,13 +882,27 @@
     </div>
   </div>
 
-  <!-- Модалка добавления типа смены -->
   <div class="modal-backdrop" id="addPresetModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addPresetModalTitle">
       <h4 id="addPresetModalTitle">Добавить тип смены</h4>
       <div id="addPresetOptions" class="modal-options"></div>
       <div class="modal-actions">
         <button type="button" class="modal-btn" onclick="closeAddPresetModal()">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="time-picker-backdrop" id="timePickerBackdrop">
+    <div class="time-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="timePickerTitle">
+      <div class="time-picker-handle"></div>
+      <h4 class="time-picker-title" id="timePickerTitle">Время</h4>
+      <div class="time-picker-columns">
+        <div class="time-picker-col" id="timePickerHours"></div>
+        <div class="time-picker-col" id="timePickerMinutes"></div>
+      </div>
+      <div class="time-picker-actions">
+        <button type="button" class="time-picker-btn" onclick="closeTimePicker()">Отмена</button>
+        <button type="button" class="time-picker-btn primary" onclick="confirmTimePicker()">Готово</button>
       </div>
     </div>
   </div>
@@ -799,7 +950,6 @@
     const PEOPLE = { 1: { name: 'I' }, 2: { name: 'K' } };
     let secondPersonEnabled = false;
 
-    // По умолчанию: day/night/full включены, san — выключен.
     function defaultPresetVisibility() {
       return {
         1: { day: true, night: true, full: true, san: false },
@@ -1023,8 +1173,6 @@
       applyPresetVisibility();
     }
 
-    /* ---------- Add preset modal ---------- */
-
     function openAddPresetModal() {
       const pid = state.currentPerson === 2 ? 2 : 1;
       const hidden = getHiddenPresets(pid);
@@ -1148,17 +1296,110 @@
       return { startDate, endDate: new Date(startDate.getTime() + dur * 60000), durationMin: dur, mode };
     }
 
+    /* ---------- Время: хелперы и пикер ---------- */
+
+    function padTime(n) { return n < 10 ? '0' + n : String(n); }
+
+    function getStartTimeValue() {
+      return document.getElementById('startTimeLabel').textContent || '09:00';
+    }
+    function getEndTimeValue() {
+      return document.getElementById('endTimeLabel').textContent || '21:00';
+    }
+    function setStartTimeValue(v) {
+      document.getElementById('startTimeLabel').textContent = v;
+    }
+    function setEndTimeValue(v) {
+      document.getElementById('endTimeLabel').textContent = v;
+    }
+
     function computeCurrentShiftInterval() {
       const y = state.viewYear;
       const m = state.viewMonth;
       const d = Math.min(state.selectedDay, new Date(y, m + 1, 0).getDate());
       return computeShiftIntervalForDate(
         y, m, d,
-        document.getElementById('startTime').value || '08:00',
-        document.getElementById('endTime').value || '20:00',
+        getStartTimeValue() || '08:00',
+        getEndTimeValue() || '20:00',
         state.currentPreset
       );
     }
+
+    let timePickerTarget = 'start';
+    let timePickerHour = 9;
+    let timePickerMinute = 0;
+
+    function renderTimePickerColumns() {
+      const hoursEl = document.getElementById('timePickerHours');
+      const minutesEl = document.getElementById('timePickerMinutes');
+
+      hoursEl.innerHTML = '';
+      for (let h = 0; h < 24; h++) {
+        const item = document.createElement('div');
+        item.className = 'time-picker-item' + (h === timePickerHour ? ' selected' : '');
+        item.textContent = padTime(h);
+        item.dataset.value = String(h);
+        item.addEventListener('click', () => {
+          timePickerHour = h;
+          renderTimePickerColumns();
+          scrollToSelected(hoursEl, h);
+        });
+        hoursEl.appendChild(item);
+      }
+
+      minutesEl.innerHTML = '';
+      for (let m = 0; m < 60; m += 5) {
+        const item = document.createElement('div');
+        item.className = 'time-picker-item' + (m === timePickerMinute ? ' selected' : '');
+        item.textContent = padTime(m);
+        item.dataset.value = String(m);
+        item.addEventListener('click', () => {
+          timePickerMinute = m;
+          renderTimePickerColumns();
+          scrollToSelected(minutesEl, Math.round(m / 5));
+        });
+        minutesEl.appendChild(item);
+      }
+
+      requestAnimationFrame(() => {
+        scrollToSelected(hoursEl, timePickerHour);
+        scrollToSelected(minutesEl, Math.round(timePickerMinute / 5));
+      });
+    }
+
+    function scrollToSelected(container, index) {
+      const item = container.querySelectorAll('.time-picker-item')[index];
+      if (!item) return;
+      const target = item.offsetTop - container.clientHeight / 2 + item.clientHeight / 2;
+      container.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+    }
+
+    function openTimePicker(target) {
+      timePickerTarget = target;
+      const raw = target === 'start' ? getStartTimeValue() : getEndTimeValue();
+      const [h, m] = (raw || '09:00').split(':').map(Number);
+      timePickerHour = Number.isFinite(h) ? h : 9;
+      timePickerMinute = Number.isFinite(m) ? Math.round(m / 5) * 5 % 60 : 0;
+      document.getElementById('timePickerTitle').textContent = target === 'start' ? 'Начало смены' : 'Конец смены';
+      renderTimePickerColumns();
+      document.getElementById('timePickerBackdrop').classList.add('open');
+    }
+
+    function closeTimePicker() {
+      document.getElementById('timePickerBackdrop').classList.remove('open');
+    }
+
+    function confirmTimePicker() {
+      const value = `${padTime(timePickerHour)}:${padTime(timePickerMinute)}`;
+      if (timePickerTarget === 'start') setStartTimeValue(value);
+      else setEndTimeValue(value);
+      closeTimePicker();
+      onTimeInput();
+    }
+
+    document.getElementById('timePickerBackdrop').addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'timePickerBackdrop') closeTimePicker();
+    });
 
     /* ---------- Modals ---------- */
 
@@ -1228,6 +1469,7 @@
         if (document.getElementById('renameModal').classList.contains('open')) closeRenameModal();
         if (document.getElementById('confirmModal').classList.contains('open')) closeConfirmModal();
         if (document.getElementById('addPresetModal').classList.contains('open')) closeAddPresetModal();
+        if (document.getElementById('timePickerBackdrop').classList.contains('open')) closeTimePicker();
       }
       if (e.key === 'Enter' && document.getElementById('renameModal').classList.contains('open')) {
         confirmRename();
@@ -1277,8 +1519,8 @@
       applyPresetVisibility();
 
       const times = getEffectiveTimes(state.currentPerson, state.currentPreset);
-      document.getElementById('startTime').value = times.start;
-      document.getElementById('endTime').value = times.end;
+      setStartTimeValue(times.start);
+      setEndTimeValue(times.end);
       updateDurationHint();
       renderCalendar();
     }
@@ -1294,14 +1536,14 @@
         btn.classList.toggle('active', btn.dataset.type === type);
       });
       const times = getEffectiveTimes(state.currentPerson, type);
-      document.getElementById('startTime').value = times.start;
-      document.getElementById('endTime').value = times.end;
+      setStartTimeValue(times.start);
+      setEndTimeValue(times.end);
       updateDurationHint();
     }
 
     function onTimeInput() {
-      const start = document.getElementById('startTime').value || '00:00';
-      const end = document.getElementById('endTime').value || '00:00';
+      const start = getStartTimeValue() || '00:00';
+      const end = getEndTimeValue() || '00:00';
       rememberCustomTimes(state.currentPerson, state.currentPreset, start, end);
       updateDurationHint();
     }
@@ -1347,8 +1589,8 @@
         } else {
           const personName = PEOPLE[state.currentPerson].name;
           const title = getAutoShiftTitle(state.currentPerson, state.currentPreset);
-          const startTime = document.getElementById('startTime').value || '08:00';
-          const endTime = document.getElementById('endTime').value || '20:00';
+          const startTime = getStartTimeValue() || '08:00';
+          const endTime = getEndTimeValue() || '20:00';
           const interval = computeShiftIntervalForDate(y, m, d, startTime, endTime, state.currentPreset);
           history[existingIdx] = {
             personId: state.currentPerson,
@@ -1364,8 +1606,8 @@
       } else {
         const personName = PEOPLE[state.currentPerson].name;
         const title = getAutoShiftTitle(state.currentPerson, state.currentPreset);
-        const startTime = document.getElementById('startTime').value || '08:00';
-        const endTime = document.getElementById('endTime').value || '20:00';
+        const startTime = getStartTimeValue() || '08:00';
+        const endTime = getEndTimeValue() || '20:00';
         const interval = computeShiftIntervalForDate(y, m, d, startTime, endTime, state.currentPreset);
 
         history.push({
