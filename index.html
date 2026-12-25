@@ -9,7 +9,6 @@
   <meta name="theme-color" content="#090b10" id="themeColorMeta">
   <title>Планировщик смен</title>
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -120,7 +119,18 @@
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
     }
 
-    .person-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    /* ---------- Сотрудники ---------- */
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      min-width: 0;
+    }
+    .person-grid.single { grid-template-columns: 1fr auto; align-items: stretch; }
+
+    .person-card[hidden] { display: none; }
+
     .person-card {
       position: relative; display: flex; align-items: center; gap: 10px;
       min-height: 58px; padding: 11px 12px;
@@ -157,24 +167,141 @@
       background: linear-gradient(135deg, #0d9488, #14b8a6); border-color: transparent; color: #fff;
     }
 
-    .edit-name-trigger {
+    .edit-name-trigger,
+    .remove-person-trigger {
       width: 32px; height: 32px; border-radius: 9px; border: 1px solid transparent;
       background: transparent; color: var(--text-muted); font-size: 13px;
       display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
       transition: all 0.15s ease;
     }
-    .edit-name-trigger:active { background: var(--surface-elevated); border-color: var(--border-strong); color: var(--text-primary); }
+    .edit-name-trigger:active,
+    .remove-person-trigger:active { background: var(--surface-elevated); border-color: var(--border-strong); color: var(--text-primary); }
+    .remove-person-trigger:active { color: var(--weekend); border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.12); }
 
-    .chip-btn {
-      border: 1px solid transparent; background: transparent; color: var(--text-secondary);
-      font-size: 14px; font-weight: 600; min-height: 44px; padding: 10px 8px;
-      border-radius: var(--radius-md); cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0;
+    .add-person-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 64px; padding: 6px 8px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      gap: 2px;
     }
-    .chip-btn:active { transform: scale(0.97); }
+    .add-person-tile:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+    .add-person-tile:active { transform: scale(0.96); }
+    .add-person-tile .plus { font-size: 18px; line-height: 1; font-weight: 700; }
+    .add-person-tile .caption { font-size: 9px; line-height: 1.1; text-align: center; }
+    .add-person-tile[hidden] { display: none; }
 
-    input[type="time"], input[type="number"], input[type="email"], input[type="password"], input[type="text"] {
+    /* ---------- Типы смен: единая сетка 2 колонки ---------- */
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .preset-slot {
+      position: relative;
+      display: flex;
+      min-width: 0;
+    }
+    .preset-slot[hidden] { display: none; }
+
+    .preset-btn {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 30px 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: var(--shadow-card);
+    }
+    .preset-btn:active { transform: scale(0.97); }
+    .preset-btn.active {
+      background: var(--surface-elevated);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 1px var(--accent-blue), 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .preset-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+    .preset-remove-btn:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .preset-remove-btn:active {
+      color: var(--weekend);
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.12);
+      transform: scale(0.92);
+    }
+
+    .add-preset-tile {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      gap: 2px;
+      min-width: 0;
+    }
+    .add-preset-tile:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+    .add-preset-tile:active { transform: scale(0.97); }
+    .add-preset-tile .plus { font-size: 16px; line-height: 1; }
+    .add-preset-tile .caption { font-size: 9px; line-height: 1.1; text-align: center; }
+    .add-preset-tile[hidden] { display: none; }
+
+    /* ---------- Поля ввода времени ---------- */
+
+    input[type="time"], input[type="number"], input[type="text"] {
       width: 100%; min-height: 44px; padding: 10px 12px;
       border: 1px solid var(--border); border-radius: var(--radius-md);
       font-size: 16px; font-weight: 500; background: var(--surface); color: var(--text-primary);
@@ -183,13 +310,7 @@
     }
     input:focus { outline: none; border-color: var(--accent-blue); background: var(--surface-elevated); box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; min-width: 0; }
-    .preset-grid.four-cols { grid-template-columns: repeat(2, 1fr); }
-    .preset-btn { background: var(--surface); border: 1px solid var(--border); padding: 11px 10px; }
-    .preset-btn.active {
-      background: var(--surface-elevated); border-color: var(--accent-blue); color: var(--text-primary);
-      box-shadow: 0 0 0 1px var(--accent-blue), 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
+    /* ---------- Календарь ---------- */
 
     .calendar-box {
       background: var(--surface); border: 1px solid var(--border);
@@ -240,6 +361,7 @@
     .cal-day.p2-day { background: linear-gradient(145deg, #0f766e, #14b8a6) !important; border-color: transparent !important; color: #fff !important; }
     .cal-day.p2-night { background: linear-gradient(145deg, #0369a1, #0ea5e9) !important; border-color: transparent !important; color: #fff !important; }
     .cal-day.p2-full { background: linear-gradient(145deg, #047857, #10b981) !important; border-color: transparent !important; color: #fff !important; }
+    .cal-day.p2-san { background: linear-gradient(145deg, #b45309, #f59e0b) !important; border-color: transparent !important; color: #fff !important; }
 
     .cal-day.both-shifts {
       background: linear-gradient(135deg, var(--c1) 49%, rgba(255,255,255,0.35) 50%, var(--c2) 51%) !important;
@@ -249,12 +371,16 @@
     .cal-dots { display: flex; gap: 3px; margin-top: 3px; height: 5px; justify-content: center; }
     .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); }
 
+    /* ---------- Время ---------- */
+
     .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; min-width: 0; }
     .time-field label {
       display: block; margin-top: 12px; margin-bottom: 6px;
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
     }
     .hint { font-size: 13px; color: var(--text-secondary); margin-top: 9px; display: flex; align-items: center; gap: 6px; }
+
+    /* ---------- Экспорт / кнопки ---------- */
 
     .main-btn {
       width: 100%; min-height: 48px; padding: 14px 16px; margin-top: 20px;
@@ -264,7 +390,6 @@
       transition: transform 0.15s ease, filter 0.2s ease;
     }
     .main-btn:active { transform: scale(0.98); }
-    .main-btn:disabled { opacity: 0.6; cursor: default; }
 
     .person-export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; min-width: 0; }
     .sub-export-btn {
@@ -273,6 +398,8 @@
       cursor: pointer; transition: all 0.18s ease; min-width: 0;
     }
     .sub-export-btn:active { transform: scale(0.97); background: var(--surface-hover); }
+
+    /* ---------- История / статистика ---------- */
 
     .history { margin-top: 26px; border-top: 1px solid var(--border); padding-top: 20px; }
     .history-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -337,6 +464,7 @@
     .history-item.p2-day { border-left-color: #14b8a6; }
     .history-item.p2-night { border-left-color: #0ea5e9; }
     .history-item.p2-full { border-left-color: #10b981; }
+    .history-item.p2-san { border-left-color: #f59e0b; }
 
     .history-title { font-weight: 600; color: var(--text-primary); }
     .history-meta { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
@@ -351,6 +479,8 @@
       cursor: pointer; border-radius: 8px;
     }
     .del-item-btn:active { color: var(--weekend); background: rgba(248, 113, 113, 0.14); }
+
+    /* ---------- Модальные окна ---------- */
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
@@ -377,40 +507,42 @@
     }
     .modal-btn.primary { background: linear-gradient(135deg, #2563eb, #3b82f6); border-color: transparent; color: #fff; }
     .modal-btn:active { transform: scale(0.97); }
-    .modal-btn:disabled { opacity: 0.6; cursor: default; }
 
-    .auth-modal .modal { max-width: 380px; }
-    .auth-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-    .auth-tab {
-      flex: 1; min-height: 38px; border-radius: var(--radius-md); border: 1px solid var(--border);
-      background: var(--surface); color: var(--text-secondary); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease;
+    .modal-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .auth-tab.active { border-color: var(--accent-blue); color: var(--text-primary); background: var(--surface-elevated); }
-    .auth-field { margin-bottom: 10px; }
-    .auth-field label { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
-    .auth-error { margin: 6px 0 0; font-size: 13px; color: var(--weekend); min-height: 18px; }
-    .auth-info { margin: 6px 0 0; font-size: 12px; color: var(--text-secondary); }
-
-    .user-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-top: 12px; padding: 8px 12px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
-      font-size: 12px; color: var(--text-secondary);
+    .modal-option-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
     }
-    .user-bar strong { color: var(--text-primary); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .user-bar button {
-      background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
-      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
-      white-space: nowrap;
+    .modal-option-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
     }
-    .user-bar button:active { transform: scale(0.96); }
+    .modal-option-btn:active { transform: scale(0.98); }
 
     .app-footer {
       margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
       text-align: center; font-size: 11px; font-weight: 500; letter-spacing: 0.02em;
-      color: var(--text-muted); user-select: none;
+      color: var(--text-muted); user-select: none; line-height: 1.6;
     }
+    .app-footer a { color: var(--accent-blue); text-decoration: none; }
+    .app-footer a:hover { text-decoration: underline; }
 
     html { min-height: 100%; overflow-x: hidden; }
     body { min-height: 100vh; min-height: 100svh; min-height: 100dvh; overflow-x: hidden; overscroll-behavior-y: contain; }
@@ -427,13 +559,17 @@
       .person-card { gap: 6px; padding: 9px 7px; }
       .person-avatar { width: 31px; height: 31px; flex: 0 0 31px; }
       .person-title { font-size: 14px; }
-      .edit-name-trigger { width: 26px; height: 28px; }
-      .chip-btn { font-size: 12px; padding-left: 5px; padding-right: 5px; }
+      .edit-name-trigger, .remove-person-trigger { width: 26px; height: 28px; }
+      .preset-btn { font-size: 13px; padding: 9px 26px 9px 8px; }
+      .preset-remove-btn { width: 18px; height: 18px; font-size: 9px; top: 4px; right: 4px; }
       .calendar-box { padding: 9px; }
       .cal-weekdays div { font-size: 10px; }
       .cal-day { font-size: 14px; }
       .main-btn { font-size: 14px; padding-left: 10px; padding-right: 10px; }
       .sub-export-btn { font-size: 12px; padding: 8px 5px; }
+      .add-person-tile { min-width: 54px; padding: 6px; }
+      .add-person-tile .caption { font-size: 8px; }
+      .add-preset-tile .caption { font-size: 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -451,39 +587,79 @@
       <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌓 Авто</button>
     </div>
 
-    <div class="user-bar" id="userBar" style="display:none">
-      <span>👤 <strong id="userEmailLabel"></strong></span>
-      <button type="button" onclick="logout()">Выйти</button>
-    </div>
-
     <span class="section-label">Сотрудник</span>
-    <div class="person-grid">
-      <div class="person-card active" data-person="1" role="button" tabindex="0" onclick="selectPerson(1)">
-        <div class="person-avatar">👨‍⚕️</div>
+    <div class="person-grid single" id="personGrid">
+      <div class="person-card active" data-person="1" role="button" tabindex="0" onclick="selectPerson(1)" id="personCard1">
+        <div class="person-avatar" id="personAvatar1">👨‍⚕️</div>
         <div class="person-info">
-          <div class="person-title" id="personNameDisplay1">Иван</div>
+          <div class="person-title" id="personNameDisplay1">I</div>
           <div class="person-sub">Смены с 09:00</div>
         </div>
         <button type="button" class="edit-name-trigger" title="Изменить имя" onclick="renamePerson(event, 1)">✏️</button>
       </div>
 
-      <div class="person-card" data-person="2" role="button" tabindex="0" onclick="selectPerson(2)">
-        <div class="person-avatar">👩‍⚕️</div>
+      <div class="person-card" data-person="2" role="button" tabindex="0" onclick="selectPerson(2)" id="personCard2" hidden>
+        <div class="person-avatar" id="personAvatar2">👩‍⚕️</div>
         <div class="person-info">
-          <div class="person-title" id="personNameDisplay2">Ксюша</div>
+          <div class="person-title" id="personNameDisplay2">K</div>
           <div class="person-sub">Смены с 08:00</div>
         </div>
         <button type="button" class="edit-name-trigger" title="Изменить имя" onclick="renamePerson(event, 2)">✏️</button>
+        <button type="button" class="remove-person-trigger" title="Удалить сотрудника" onclick="removeSecondPerson(event)">➖</button>
       </div>
+
+      <button type="button" class="add-person-tile" id="addPersonBtn" onclick="addSecondPerson()" title="Добавить сотрудника">
+        <span class="plus" aria-hidden="true">➕</span>
+        <span class="caption">добавить</span>
+      </button>
     </div>
 
     <span class="section-label">Тип смены</span>
-    <div class="preset-grid four-cols" id="presetGrid">
-      <button type="button" class="chip-btn preset-btn active" data-type="day" onclick="applyPreset('day')">☀️ Дневная</button>
-      <button type="button" class="chip-btn preset-btn" data-type="night" onclick="applyPreset('night')">🌙 Ночная</button>
-      <button type="button" class="chip-btn preset-btn" data-type="full" onclick="applyPreset('full')">🔄 Суточная</button>
-      <button type="button" class="chip-btn preset-btn" id="sanPresetBtn" data-type="san" onclick="applyPreset('san')">🚁 Сан.авиация</button>
+    <div class="preset-grid" id="presetGrid">
+      <!-- Дневная -->
+      <div class="preset-slot" data-type="day">
+        <button type="button" class="preset-btn active" data-type="day" onclick="applyPreset('day')">☀️ Дневная</button>
+        <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'day')">➖</button>
+      </div>
+
+      <!-- Ночная -->
+      <div class="preset-slot" data-type="night">
+        <button type="button" class="preset-btn" data-type="night" onclick="applyPreset('night')">🌙 Ночная</button>
+        <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'night')">➖</button>
+      </div>
+
+      <!-- Суточная -->
+      <div class="preset-slot" data-type="full">
+        <button type="button" class="preset-btn" data-type="full" onclick="applyPreset('full')">🔄 Суточная</button>
+        <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'full')">➖</button>
+      </div>
+
+      <!-- Сан. авиация (скрыта по умолчанию) -->
+      <div class="preset-slot" data-type="san" hidden>
+        <button type="button" class="preset-btn" id="sanPresetBtn" data-type="san" onclick="applyPreset('san')">🚁 Сан. авиация</button>
+        <button type="button" class="preset-remove-btn" title="Удалить тип" onclick="removePreset(event, 'san')">➖</button>
+      </div>
+
+      <!-- Плитка добавления скрытых типов -->
+      <div class="preset-slot" id="addPresetSlot">
+        <button type="button" class="add-preset-tile" id="addPresetBtn" onclick="openAddPresetModal()" title="Добавить тип смены">
+          <span class="plus" aria-hidden="true">➕</span>
+          <span class="caption" id="addPresetCaption">добавить тип</span>
+        </button>
+      </div>
     </div>
+
+    <div class="time-row">
+      <div class="time-field">
+        <label for="startTime">Начало</label>
+        <input type="time" id="startTime" value="09:00" oninput="onTimeInput()">
+      </div>
+      <div class="time-field">
+        <label for="endTime">Конец</label>
+        <input type="time" id="endTime" value="21:00" oninput="onTimeInput()">
+      </div>
+    </div>
+    <div class="hint" id="durationHint">⏱ Длительность: 12 ч (в пределах одних суток)</div>
 
     <span class="section-label">Календарь смен</span>
     <div class="calendar-box" id="calendarBox">
@@ -502,22 +678,10 @@
       <noscript><p style="margin:10px 2px 2px;color:var(--text-secondary);font-size:13px;line-height:1.45">Для работы календаря и кнопок откройте этот файл в полноценном браузере. Встроенный просмотрщик iPhone показывает только статичную страницу и отключает сценарии.</p></noscript>
     </div>
 
-    <div class="time-row">
-      <div class="time-field">
-        <label for="startTime">Начало</label>
-        <input type="time" id="startTime" value="09:00" oninput="onTimeInput()">
-      </div>
-      <div class="time-field">
-        <label for="endTime">Конец</label>
-        <input type="time" id="endTime" value="21:00" oninput="onTimeInput()">
-      </div>
-    </div>
-    <div class="hint" id="durationHint">⏱ Длительность: 12 ч (в пределах одних суток)</div>
-
     <button type="button" class="main-btn" id="exportBtn" onclick="exportMonthToGoogle()">Добавить весь месяц в Календарь (.ics)</button>
     <div class="person-export-row">
-      <button type="button" class="sub-export-btn" id="exportP1Btn" onclick="exportPersonMonth(1)">👨‍⚕️ Иван (.ics)</button>
-      <button type="button" class="sub-export-btn" id="exportP2Btn" onclick="exportPersonMonth(2)">👩‍⚕️ Ксюша (.ics)</button>
+      <button type="button" class="sub-export-btn" id="exportP1Btn" onclick="exportPersonMonth(1)">👨‍⚕️ I (.ics)</button>
+      <button type="button" class="sub-export-btn" id="exportP2Btn" onclick="exportPersonMonth(2)" style="display:none">👩‍⚕️ K (.ics)</button>
     </div>
 
     <div class="history">
@@ -533,15 +697,15 @@
         <summary class="rates-summary">⚙️ Настроить ставки (BYN)</summary>
         <div class="rates-grid">
           <div class="rate-field">
-            <label for="rateP1" id="rateLabelP1">Иван (12ч)</label>
+            <label for="rateP1" id="rateLabelP1">I (12ч)</label>
             <input type="number" inputmode="decimal" id="rateP1" value="190" min="0" step="1" oninput="updateRates()">
           </div>
-          <div class="rate-field">
-            <label for="rateP2" id="rateLabelP2">Ксюша (12ч)</label>
+          <div class="rate-field" id="rateFieldP2" style="display:none">
+            <label for="rateP2" id="rateLabelP2">K (12ч)</label>
             <input type="number" inputmode="decimal" id="rateP2" value="190" min="0" step="1" oninput="updateRates()">
           </div>
           <div class="rate-field">
-            <label for="rateSan">Сан.авиация</label>
+            <label for="rateSan">Сан. авиация</label>
             <input type="number" inputmode="decimal" id="rateSan" value="10" min="0" step="1" oninput="updateRates()">
           </div>
         </div>
@@ -551,9 +715,13 @@
       <div class="history-list" id="historyList"></div>
     </div>
 
-    <div class="app-footer">О версии · Версия 0.8.0</div>
+    <div class="app-footer">
+      О версии · Версия 0.8.3<br>
+      Создатель: <strong>navip49</strong> · <a href="mailto:navip49@gmail.com">navip49@gmail.com</a>
+    </div>
   </div>
 
+  <!-- Модалка переименования -->
   <div class="modal-backdrop" id="renameModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
       <h4 id="renameModalTitle">Переименовать сотрудника</h4>
@@ -565,6 +733,7 @@
     </div>
   </div>
 
+  <!-- Модалка подтверждения -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
       <h4 id="confirmModalTitle">Подтвердите действие</h4>
@@ -576,43 +745,25 @@
     </div>
   </div>
 
-  <div class="modal-backdrop auth-modal" id="authModal">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-      <h4 id="authModalTitle">Вход в планировщик</h4>
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Вход</button>
-        <button type="button" class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Регистрация</button>
-      </div>
-      <div class="auth-field">
-        <label for="authEmail">Email</label>
-        <input type="email" id="authEmail" autocomplete="email" placeholder="you@example.com">
-      </div>
-      <div class="auth-field">
-        <label for="authPassword">Пароль</label>
-        <input type="password" id="authPassword" autocomplete="current-password" placeholder="минимум 6 символов">
-      </div>
-      <p class="auth-error" id="authError"></p>
-      <p class="auth-info" id="authInfo"></p>
+  <!-- Модалка добавления типа смены -->
+  <div class="modal-backdrop" id="addPresetModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addPresetModalTitle">
+      <h4 id="addPresetModalTitle">Добавить тип смены</h4>
+      <div id="addPresetOptions" class="modal-options"></div>
       <div class="modal-actions">
-        <button type="button" class="modal-btn primary" id="authSubmitBtn" onclick="submitAuth()">Войти</button>
+        <button type="button" class="modal-btn" onclick="closeAddPresetModal()">Отмена</button>
       </div>
     </div>
   </div>
 
   <script>
-    const SUPABASE_URL = 'https://rbbjyjfhlhxwzcosus.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_yQTNPvYAUAUEYdgBuTE3Vg_s2rT1wbM';
-
-    const supabaseClient = window.supabase
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
-
     const STORAGE_KEYS = {
       history: 'shiftHistory',
       people: 'shiftPeople',
       rates: 'shiftRates',
       theme: 'shiftTheme',
-      customTimes: 'shiftCustomTimes'
+      customTimes: 'shiftCustomTimes',
+      presetVisibility: 'shiftPresetVisibility'
     };
 
     const MONTHS_RU = [
@@ -627,22 +778,49 @@
       '1-san': '#f59e0b',
       '2-day': '#14b8a6',
       '2-night': '#0ea5e9',
-      '2-full': '#10b981'
+      '2-full': '#10b981',
+      '2-san': '#f59e0b'
     };
 
-    const PEOPLE = { 1: { name: 'Иван' }, 2: { name: 'Ксюша' } };
+    const PRESET_TYPES = ['day', 'night', 'full', 'san'];
+    const PRESET_LABELS = {
+      day: 'Дневная',
+      night: 'Ночная',
+      full: 'Суточная',
+      san: 'Сан. авиация'
+    };
+    const PRESET_ICONS = {
+      day: '☀️',
+      night: '🌙',
+      full: '🔄',
+      san: '🚁'
+    };
+
+    const PEOPLE = { 1: { name: 'I' }, 2: { name: 'K' } };
+    let secondPersonEnabled = false;
+
+    // По умолчанию: day/night/full включены, san — выключен.
+    function defaultPresetVisibility() {
+      return {
+        1: { day: true, night: true, full: true, san: false },
+        2: { day: true, night: true, full: true, san: false }
+      };
+    }
+
+    let presetVisibilityByPerson = defaultPresetVisibility();
 
     const PRESETS_BY_PERSON = {
       1: {
         day: { label: 'Дневная смена', start: '09:00', end: '21:00', is24h: false },
         night: { label: 'Ночная смена', start: '21:00', end: '09:00', is24h: false },
         full: { label: 'Суточная смена', start: '09:00', end: '09:00', is24h: true },
-        san: { label: 'Сан.авиация', start: '08:00', end: '08:00', is24h: true }
+        san: { label: 'Сан. авиация', start: '08:00', end: '08:00', is24h: true }
       },
       2: {
         day: { label: 'Дневная смена', start: '08:00', end: '20:00', is24h: false },
         night: { label: 'Ночная смена', start: '20:00', end: '08:00', is24h: false },
-        full: { label: 'Суточная смена', start: '08:00', end: '08:00', is24h: true }
+        full: { label: 'Суточная смена', start: '08:00', end: '08:00', is24h: true },
+        san: { label: 'Сан. авиация', start: '08:00', end: '08:00', is24h: true }
       }
     };
 
@@ -670,197 +848,6 @@
     const getMonthPrefix = (y, m) => `${y}-${pad2(m + 1)}-`;
     const formatHours = (mins) => Math.round((mins / 60) * 10) / 10;
 
-    /* ---------- Supabase helpers ---------- */
-
-    let currentUser = null;
-    let syncTimer = null;
-    let isApplyingRemote = false;
-
-    function buildStateSnapshot() {
-      return {
-        history: getHistory(),
-        people: PEOPLE,
-        rates: state.rates,
-        customTimes: getCustomTimes()
-      };
-    }
-
-    function applyStateSnapshot(data) {
-      if (!data || typeof data !== 'object') return;
-      isApplyingRemote = true;
-      try {
-        if (Array.isArray(data.history)) writeStorage(STORAGE_KEYS.history, data.history);
-        if (data.people && data.people[1] && data.people[2]) {
-          PEOPLE[1].name = data.people[1].name || 'Иван';
-          PEOPLE[2].name = data.people[2].name || 'Ксюша';
-          writeStorage(STORAGE_KEYS.people, PEOPLE);
-        }
-        if (data.rates && typeof data.rates === 'object') {
-          if (typeof data.rates.p1 === 'number') state.rates.p1 = data.rates.p1;
-          if (typeof data.rates.p2 === 'number') state.rates.p2 = data.rates.p2;
-          if (typeof data.rates.san === 'number') state.rates.san = data.rates.san;
-          writeStorage(STORAGE_KEYS.rates, state.rates);
-        }
-        if (data.customTimes && typeof data.customTimes === 'object') {
-          writeStorage(STORAGE_KEYS.customTimes, data.customTimes);
-        }
-      } finally {
-        isApplyingRemote = false;
-      }
-    }
-
-    async function loadRemoteState() {
-      if (!supabaseClient || !currentUser) return;
-      const { data, error } = await supabaseClient
-        .from('planner_state')
-        .select('data')
-        .eq('user_id', currentUser.id)
-        .maybeSingle();
-
-      if (error) {
-        console.error('[supabase] load error:', error.message);
-        return;
-      }
-      if (data && data.data) {
-        applyStateSnapshot(data.data);
-      }
-    }
-
-    function scheduleSync() {
-      if (!supabaseClient || !currentUser || isApplyingRemote) return;
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => { saveRemoteState(); }, 500);
-    }
-
-    async function saveRemoteState() {
-      if (!supabaseClient || !currentUser || isApplyingRemote) return;
-      const snapshot = buildStateSnapshot();
-      const { error } = await supabaseClient
-        .from('planner_state')
-        .upsert(
-          { user_id: currentUser.id, data: snapshot, updated_at: new Date().toISOString() },
-          { onConflict: 'user_id' }
-        );
-      if (error) {
-        console.error('[supabase] save error:', error.message);
-      }
-    }
-
-    function updateUserBar() {
-      const bar = document.getElementById('userBar');
-      const label = document.getElementById('userEmailLabel');
-      if (!bar || !label) return;
-      if (currentUser) {
-        bar.style.display = 'flex';
-        label.textContent = currentUser.email || 'пользователь';
-      } else {
-        bar.style.display = 'none';
-        label.textContent = '';
-      }
-    }
-
-    /* ---------- Auth UI ---------- */
-
-    let authMode = 'login';
-
-    function switchAuthTab(mode) {
-      authMode = mode;
-      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
-      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Войти' : 'Зарегистрироваться';
-      document.getElementById('authPassword').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
-      setAuthMessage('', '');
-    }
-
-    function setAuthMessage(errorText, infoText) {
-      document.getElementById('authError').textContent = errorText || '';
-      document.getElementById('authInfo').textContent = infoText || '';
-    }
-
-    function showAuthModal() {
-      document.getElementById('authModal').classList.add('open');
-      switchAuthTab('login');
-      setTimeout(() => {
-        const email = document.getElementById('authEmail');
-        if (email) email.focus();
-      }, 60);
-    }
-
-    function hideAuthModal() {
-      document.getElementById('authModal').classList.remove('open');
-      setAuthMessage('', '');
-    }
-
-    async function submitAuth() {
-      if (!supabaseClient) {
-        setAuthMessage('Supabase SDK не загрузился. Проверьте интернет и перезагрузите страницу.', '');
-        return;
-      }
-      const email = (document.getElementById('authEmail').value || '').trim();
-      const password = document.getElementById('authPassword').value || '';
-      if (!email || !password) {
-        setAuthMessage('Введите email и пароль.', '');
-        return;
-      }
-      if (password.length < 6) {
-        setAuthMessage('Пароль должен быть не короче 6 символов.', '');
-        return;
-      }
-
-      const btn = document.getElementById('authSubmitBtn');
-      btn.disabled = true;
-      setAuthMessage('', 'Подождите...');
-
-      try {
-        if (authMode === 'login') {
-          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) {
-            setAuthMessage(error.message, '');
-            return;
-          }
-          currentUser = data.user;
-          hideAuthModal();
-          await onUserSignedIn();
-        } else {
-          const { data, error } = await supabaseClient.auth.signUp({ email, password });
-          if (error) {
-            setAuthMessage(error.message, '');
-            return;
-          }
-          if (data.session) {
-            currentUser = data.user;
-            hideAuthModal();
-            await onUserSignedIn();
-          } else {
-            setAuthMessage('', 'Аккаунт создан. Проверьте почту для подтверждения, затем войдите.');
-            switchAuthTab('login');
-          }
-        }
-      } catch (err) {
-        setAuthMessage('Ошибка: ' + (err && err.message ? err.message : String(err)), '');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function onUserSignedIn() {
-      updateUserBar();
-      await loadRemoteState();
-      loadSavedPeople();
-      loadRates();
-      renderCalendar();
-      updateDurationHint();
-      renderHistory();
-    }
-
-    async function logout() {
-      if (!supabaseClient) return;
-      await supabaseClient.auth.signOut();
-      currentUser = null;
-      updateUserBar();
-      showAuthModal();
-    }
-
     /* ---------- Storage ---------- */
 
     function readStorage(key, fallback) {
@@ -885,7 +872,6 @@
 
     function saveHistory(list) {
       writeStorage(STORAGE_KEYS.history, list);
-      scheduleSync();
     }
 
     function getMonthShifts(year = state.viewYear, month = state.viewMonth) {
@@ -895,12 +881,183 @@
 
     function loadSavedPeople() {
       const saved = readStorage(STORAGE_KEYS.people, null);
-      if (saved && saved[1] && saved[2]) {
-        PEOPLE[1].name = saved[1].name || 'Иван';
-        PEOPLE[2].name = saved[2].name || 'Ксюша';
+      if (saved && saved[1]) {
+        PEOPLE[1].name = saved[1].name || 'I';
+        if (saved[2] && saved[2].name) PEOPLE[2].name = saved[2].name;
       }
+      secondPersonEnabled = false;
+      applyPeopleVisibility();
+    }
+
+    function savePeople() {
+      writeStorage(STORAGE_KEYS.people, {
+        1: { name: PEOPLE[1].name },
+        2: { name: PEOPLE[2].name },
+        secondPersonEnabled
+      });
+    }
+
+    function applyPeopleVisibility() {
+      const grid = document.getElementById('personGrid');
+      const card2 = document.getElementById('personCard2');
+      const addBtn = document.getElementById('addPersonBtn');
+      const rateFieldP2 = document.getElementById('rateFieldP2');
+      const exportP2Btn = document.getElementById('exportP2Btn');
+
       document.getElementById('personNameDisplay1').textContent = PEOPLE[1].name;
       document.getElementById('personNameDisplay2').textContent = PEOPLE[2].name;
+
+      if (secondPersonEnabled) {
+        grid.classList.remove('single');
+        card2.hidden = false;
+        addBtn.hidden = true;
+        rateFieldP2.style.display = '';
+        exportP2Btn.style.display = '';
+      } else {
+        grid.classList.add('single');
+        card2.hidden = true;
+        addBtn.hidden = false;
+        rateFieldP2.style.display = 'none';
+        exportP2Btn.style.display = 'none';
+        if (state.currentPerson === 2) {
+          selectPerson(1);
+        }
+      }
+
+      document.getElementById('exportP1Btn').textContent = `👨‍⚕️ ${PEOPLE[1].name} (.ics)`;
+      document.getElementById('exportP2Btn').textContent = `👩‍⚕️ ${PEOPLE[2].name} (.ics)`;
+      updateRateLabels();
+    }
+
+    function addSecondPerson() {
+      secondPersonEnabled = true;
+      savePeople();
+      applyPeopleVisibility();
+      renderCalendar();
+      renderHistory();
+    }
+
+    function removeSecondPerson(event) {
+      if (event) event.stopPropagation();
+      if (!secondPersonEnabled) return;
+      openConfirmModal(
+        `Удалить сотрудника «${PEOPLE[2].name}» и все его смены? Это действие нельзя отменить.`,
+        () => {
+          const updated = getHistory().filter((item) => (item.personId || 1) !== 2);
+          saveHistory(updated);
+          secondPersonEnabled = false;
+          PEOPLE[2].name = 'K';
+          savePeople();
+          if (state.currentPerson === 2) selectPerson(1);
+          applyPeopleVisibility();
+          renderCalendar();
+          renderHistory();
+        }
+      );
+    }
+
+    /* ---------- Preset visibility per person ---------- */
+
+    function loadPresetVisibility() {
+      const saved = readStorage(STORAGE_KEYS.presetVisibility, null);
+      if (saved && typeof saved === 'object') {
+        PRESET_TYPES.forEach((type) => {
+          if (saved[1] && typeof saved[1][type] === 'boolean') {
+            presetVisibilityByPerson[1][type] = saved[1][type];
+          }
+          if (saved[2] && typeof saved[2][type] === 'boolean') {
+            presetVisibilityByPerson[2][type] = saved[2][type];
+          }
+        });
+      }
+    }
+
+    function savePresetVisibility() {
+      writeStorage(STORAGE_KEYS.presetVisibility, presetVisibilityByPerson);
+    }
+
+    function isPresetVisible(personId, type) {
+      const pid = personId === 2 ? 2 : 1;
+      return !!(presetVisibilityByPerson[pid] && presetVisibilityByPerson[pid][type]);
+    }
+
+    function getHiddenPresets(personId) {
+      const pid = personId === 2 ? 2 : 1;
+      return PRESET_TYPES.filter((t) => !isPresetVisible(pid, t));
+    }
+
+    function applyPresetVisibility() {
+      const pid = state.currentPerson === 2 ? 2 : 1;
+
+      document.querySelectorAll('.preset-slot[data-type]').forEach((slot) => {
+        const type = slot.dataset.type;
+        slot.hidden = !isPresetVisible(pid, type);
+      });
+
+      const hidden = getHiddenPresets(pid);
+      const addSlot = document.getElementById('addPresetSlot');
+      const addCaption = document.getElementById('addPresetCaption');
+
+      if (hidden.length === 0) {
+        addSlot.hidden = true;
+      } else {
+        addSlot.hidden = false;
+        addCaption.textContent = hidden.length === 1
+          ? (PRESET_LABELS[hidden[0]] || 'тип').toLowerCase()
+          : 'добавить тип';
+      }
+
+      if (state.currentPreset && !isPresetVisible(pid, state.currentPreset)) {
+        const fallback = PRESET_TYPES.find((t) => isPresetVisible(pid, t)) || 'day';
+        applyPreset(fallback);
+      }
+    }
+
+    function removePreset(event, type) {
+      if (event) event.stopPropagation();
+      const pid = state.currentPerson === 2 ? 2 : 1;
+      const visibleCount = PRESET_TYPES.filter((t) => isPresetVisible(pid, t)).length;
+      if (visibleCount <= 1) return;
+      presetVisibilityByPerson[pid][type] = false;
+      savePresetVisibility();
+      applyPresetVisibility();
+    }
+
+    /* ---------- Add preset modal ---------- */
+
+    function openAddPresetModal() {
+      const pid = state.currentPerson === 2 ? 2 : 1;
+      const hidden = getHiddenPresets(pid);
+      if (!hidden.length) return;
+
+      if (hidden.length === 1) {
+        presetVisibilityByPerson[pid][hidden[0]] = true;
+        savePresetVisibility();
+        applyPresetVisibility();
+        return;
+      }
+
+      const container = document.getElementById('addPresetOptions');
+      container.innerHTML = '';
+      hidden.forEach((type) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'modal-option-btn';
+        btn.textContent = `${PRESET_ICONS[type] || ''} ${PRESET_LABELS[type] || type}`;
+        btn.onclick = () => {
+          presetVisibilityByPerson[pid][type] = true;
+          savePresetVisibility();
+          closeAddPresetModal();
+          applyPresetVisibility();
+        };
+        container.appendChild(btn);
+      });
+
+      document.getElementById('addPresetModal').classList.add('open');
+    }
+
+    function closeAddPresetModal() {
+      document.getElementById('addPresetModal').classList.remove('open');
     }
 
     /* ---------- Presets / custom times ---------- */
@@ -917,7 +1074,6 @@
 
     function saveCustomTimes(map) {
       writeStorage(STORAGE_KEYS.customTimes, map);
-      scheduleSync();
     }
 
     function getCustomTimeKey(personId, presetType) {
@@ -1025,14 +1181,12 @@
     function confirmRename() {
       if (renameTargetId == null) return;
       const id = renameTargetId;
-      const defaultName = id === 1 ? 'Иван' : 'Ксюша';
+      const defaultName = id === 1 ? 'I' : 'K';
       const val = (document.getElementById('renameInput').value || '').trim() || defaultName;
       PEOPLE[id].name = val;
-      document.getElementById(`personNameDisplay${id}`).textContent = val;
-      writeStorage(STORAGE_KEYS.people, PEOPLE);
-      scheduleSync();
+      savePeople();
       closeRenameModal();
-      updateRateLabels();
+      applyPeopleVisibility();
       renderCalendar();
       renderHistory();
     }
@@ -1064,7 +1218,7 @@
         if (e.target === backdrop) {
           if (backdrop.id === 'renameModal') closeRenameModal();
           if (backdrop.id === 'confirmModal') closeConfirmModal();
-          if (backdrop.id === 'authModal') return;
+          if (backdrop.id === 'addPresetModal') closeAddPresetModal();
         }
       });
     });
@@ -1073,12 +1227,10 @@
       if (e.key === 'Escape') {
         if (document.getElementById('renameModal').classList.contains('open')) closeRenameModal();
         if (document.getElementById('confirmModal').classList.contains('open')) closeConfirmModal();
+        if (document.getElementById('addPresetModal').classList.contains('open')) closeAddPresetModal();
       }
       if (e.key === 'Enter' && document.getElementById('renameModal').classList.contains('open')) {
         confirmRename();
-      }
-      if (e.key === 'Enter' && document.getElementById('authModal').classList.contains('open')) {
-        submitAuth();
       }
     });
 
@@ -1110,34 +1262,33 @@
       state.rates.p2 = Number.isNaN(v2) ? 0 : v2;
       state.rates.san = Number.isNaN(vSan) ? 0 : vSan;
       writeStorage(STORAGE_KEYS.rates, state.rates);
-      scheduleSync();
       renderHistory();
     }
 
     /* ---------- People & presets ---------- */
 
     function selectPerson(id) {
+      if (id === 2 && !secondPersonEnabled) id = 1;
       state.currentPerson = id;
       document.querySelectorAll('.person-card').forEach((card) => {
         card.classList.toggle('active', Number(card.dataset.person) === id);
       });
 
-      const isIvan = id === 1;
-      document.getElementById('sanPresetBtn').style.display = isIvan ? '' : 'none';
-      document.getElementById('presetGrid').classList.toggle('four-cols', isIvan);
+      applyPresetVisibility();
 
-      if (!isIvan && state.currentPreset === 'san') {
-        applyPreset('day');
-      } else {
-        const times = getEffectiveTimes(state.currentPerson, state.currentPreset);
-        document.getElementById('startTime').value = times.start;
-        document.getElementById('endTime').value = times.end;
-        updateDurationHint();
-      }
+      const times = getEffectiveTimes(state.currentPerson, state.currentPreset);
+      document.getElementById('startTime').value = times.start;
+      document.getElementById('endTime').value = times.end;
+      updateDurationHint();
       renderCalendar();
     }
 
     function applyPreset(type) {
+      const pid = state.currentPerson === 2 ? 2 : 1;
+      if (!isPresetVisible(pid, type)) {
+        const fallback = PRESET_TYPES.find((t) => isPresetVisible(pid, t)) || 'day';
+        type = fallback;
+      }
       state.currentPreset = type;
       document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.type === type);
@@ -1299,8 +1450,11 @@
 
       history.forEach((item) => {
         if (!item || !item.date) return;
+        const pid = item.personId || 1;
+        if (pid === 2 && !secondPersonEnabled) return;
+        if (!isPresetVisible(pid, item.preset || 'day')) return;
         if (!shiftsByDate[item.date]) shiftsByDate[item.date] = {};
-        shiftsByDate[item.date][item.personId || 1] = item.preset || 'day';
+        shiftsByDate[item.date][pid] = item.preset || 'day';
       });
 
       let startWeekday = new Date(viewYear, viewMonth, 1).getDay() - 1;
@@ -1388,7 +1542,12 @@
       gridEl.innerHTML = '';
       gridEl.appendChild(frag);
 
-      const monthShifts = getMonthShifts();
+      const monthShifts = getMonthShifts().filter((it) => {
+        const pid = it.personId || 1;
+        if (pid === 2 && !secondPersonEnabled) return false;
+        if (!isPresetVisible(pid, it.preset || 'day')) return false;
+        return true;
+      });
       const p1Count = monthShifts.filter((it) => (it.personId || 1) === 1).length;
       const p2Count = monthShifts.filter((it) => (it.personId || 1) === 2).length;
 
@@ -1396,7 +1555,9 @@
         ? `Добавить все смены в Календарь (${monthShifts.length} см.)`
         : `Скачать оба календаря (${monthShifts.length} см.)`;
       document.getElementById('exportP1Btn').textContent = `👨‍⚕️ ${PEOPLE[1].name} (${p1Count} см.)`;
-      document.getElementById('exportP2Btn').textContent = `👩‍⚕️ ${PEOPLE[2].name} (${p2Count} см.)`;
+      if (secondPersonEnabled) {
+        document.getElementById('exportP2Btn').textContent = `👩‍⚕️ ${PEOPLE[2].name} (${p2Count} см.)`;
+      }
     }
 
     /* ---------- Stats ---------- */
@@ -1407,11 +1568,13 @@
 
       const totals = {
         1: { count: 0, mins: 0, pay: 0, sanCount: 0, sanMins: 0 },
-        2: { count: 0, mins: 0, pay: 0 }
+        2: { count: 0, mins: 0, pay: 0, sanCount: 0, sanMins: 0 }
       };
 
       monthShifts.forEach((item) => {
         const pid = item.personId === 2 ? 2 : 1;
+        if (pid === 2 && !secondPersonEnabled) return;
+        if (!isPresetVisible(pid, item.preset || 'day')) return;
         const [y, m, d] = item.date.split('-').map(Number);
         const interval = computeShiftIntervalForDate(
           y, m - 1, d,
@@ -1422,10 +1585,10 @@
         totals[pid].count += 1;
         totals[pid].mins += interval.durationMin;
 
-        if (pid === 1 && item.preset === 'san') {
-          totals[1].sanCount += 1;
-          totals[1].sanMins += interval.durationMin;
-          totals[1].pay += state.rates.san;
+        if (item.preset === 'san') {
+          totals[pid].sanCount += 1;
+          totals[pid].sanMins += interval.durationMin;
+          totals[pid].pay += state.rates.san;
         } else {
           const rate12 = pid === 1 ? state.rates.p1 : state.rates.p2;
           totals[pid].pay += (interval.durationMin / 720) * rate12;
@@ -1433,7 +1596,8 @@
       });
 
       statsEl.innerHTML = '';
-      [1, 2].forEach((pid) => {
+      const pids = secondPersonEnabled ? [1, 2] : [1];
+      pids.forEach((pid) => {
         const card = document.createElement('div');
         card.className = 'stat-card' + (pid === 2 ? ' p2' : '');
 
@@ -1451,23 +1615,34 @@
 
         card.append(nameEl, valEl, payEl);
 
-        if (pid === 1 && totals[1].sanCount > 0) {
+        if (totals[pid].sanCount > 0) {
           const sanEl = document.createElement('div');
           sanEl.className = 'stat-san';
-          const sanPay = Math.round(totals[1].sanCount * state.rates.san * 100) / 100;
-          sanEl.textContent = `🚁 Сан.авиация: ${formatHours(totals[1].sanMins)} ч (${sanPay} BYN)`;
+          const sanPay = Math.round(totals[pid].sanCount * state.rates.san * 100) / 100;
+          sanEl.textContent = `🚁 Сан. авиация: ${formatHours(totals[pid].sanMins)} ч (${sanPay} BYN)`;
           card.appendChild(sanEl);
         }
 
         statsEl.appendChild(card);
       });
+
+      if (!secondPersonEnabled) {
+        statsEl.style.gridTemplateColumns = '1fr';
+      } else {
+        statsEl.style.gridTemplateColumns = '';
+      }
     }
 
     /* ---------- History ---------- */
 
     function renderHistory() {
       const listEl = document.getElementById('historyList');
-      const monthShifts = getMonthShifts();
+      const monthShifts = getMonthShifts().filter((it) => {
+        const pid = it.personId || 1;
+        if (pid === 2 && !secondPersonEnabled) return false;
+        if (!isPresetVisible(pid, it.preset || 'day')) return false;
+        return true;
+      });
       renderMonthStats(monthShifts);
 
       listEl.innerHTML = '';
@@ -1596,7 +1771,12 @@
     }
 
     function exportPersonMonth(personId) {
-      const shifts = getMonthShifts().filter((it) => (it.personId || 1) === personId);
+      if (personId === 2 && !secondPersonEnabled) return;
+      const shifts = getMonthShifts().filter((it) => {
+        if ((it.personId || 1) !== personId) return false;
+        if (!isPresetVisible(personId, it.preset || 'day')) return false;
+        return true;
+      });
       if (!shifts.length) {
         openConfirmModal(
           `У сотрудника «${PEOPLE[personId].name}» за ${MONTHS_RU[state.viewMonth]} ${state.viewYear} смен пока нет.`,
@@ -1604,13 +1784,18 @@
         );
         return;
       }
-      const slug = personId === 1 ? 'ivan' : 'ksyusha';
+      const slug = personId === 1 ? 'person1' : 'person2';
       const filename = `${slug}-${state.viewYear}-${pad2(state.viewMonth + 1)}.ics`;
       downloadIcsFile(shifts, filename, `${PEOPLE[personId].name} — Смены`);
     }
 
     function exportMonthToGoogle() {
-      const monthShifts = getMonthShifts();
+      const monthShifts = getMonthShifts().filter((it) => {
+        const pid = it.personId || 1;
+        if (pid === 2 && !secondPersonEnabled) return false;
+        if (!isPresetVisible(pid, it.preset || 'day')) return false;
+        return true;
+      });
       if (!monthShifts.length) {
         openConfirmModal(
           `За ${MONTHS_RU[state.viewMonth]} ${state.viewYear} пока не проставлено ни одной смены. Нажмите на нужные числа в календаре.`,
@@ -1625,7 +1810,7 @@
         downloadIcsFile(
           monthShifts,
           `shifts-${ym}.ics`,
-          `${PEOPLE[1].name} и ${PEOPLE[2].name} — Смены`
+          `${PEOPLE[1].name}${secondPersonEnabled ? ' и ' + PEOPLE[2].name : ''} — Смены`
         );
         return;
       }
@@ -1634,11 +1819,11 @@
       const p2Shifts = monthShifts.filter((it) => (it.personId || 1) === 2);
 
       if (p1Shifts.length) {
-        downloadIcsFile(p1Shifts, `ivan-${ym}.ics`, `${PEOPLE[1].name} — Смены`);
+        downloadIcsFile(p1Shifts, `person1-${ym}.ics`, `${PEOPLE[1].name} — Смены`);
       }
-      if (p2Shifts.length) {
+      if (secondPersonEnabled && p2Shifts.length) {
         setTimeout(() => {
-          downloadIcsFile(p2Shifts, `ksyusha-${ym}.ics`, `${PEOPLE[2].name} — Смены`);
+          downloadIcsFile(p2Shifts, `person2-${ym}.ics`, `${PEOPLE[2].name} — Смены`);
         }, p1Shifts.length ? 300 : 0);
       }
 
@@ -1744,7 +1929,10 @@
 
     function initApp() {
       loadSavedPeople();
+      loadPresetVisibility();
       loadRates();
+      applyPeopleVisibility();
+      applyPresetVisibility();
       renderCalendar();
       initCalendarSwipe();
       updateDurationHint();
@@ -1752,47 +1940,7 @@
       applyTheme(readStorage(STORAGE_KEYS.theme, 'auto'));
     }
 
-    async function initAppWithAuth() {
-      initApp();
-      if (!supabaseClient) {
-        console.error('[supabase] SDK not loaded');
-        return;
-      }
-
-      const { data } = await supabaseClient.auth.getSession();
-      const session = data && data.session ? data.session : null;
-
-      if (session && session.user) {
-        currentUser = session.user;
-        updateUserBar();
-        await loadRemoteState();
-        loadSavedPeople();
-        loadRates();
-        renderCalendar();
-        renderHistory();
-      } else {
-        showAuthModal();
-      }
-
-      supabaseClient.auth.onAuthStateChange(async (event, newSession) => {
-        if (event === 'SIGNED_IN' && newSession && newSession.user) {
-          currentUser = newSession.user;
-          updateUserBar();
-          await loadRemoteState();
-          loadSavedPeople();
-          loadRates();
-          renderCalendar();
-          renderHistory();
-          hideAuthModal();
-        } else if (event === 'SIGNED_OUT') {
-          currentUser = null;
-          updateUserBar();
-          showAuthModal();
-        }
-      });
-    }
-
-    initAppWithAuth();
+    initApp();
   </script>
 </body>
 </html>
