@@ -72,15 +72,23 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
+    html {
+      overflow-x: hidden;
+      overflow-y: auto;
+      height: auto;
+      min-height: 100%;
+    }
+
     body {
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      min-height: 100vh;
+      display: block;
       padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+      overflow-x: hidden;
+      overflow-y: visible;
     }
 
     .app-container {
+      margin: 0 auto;
       width: 100%;
       max-width: 440px;
       background: var(--bg-app);
@@ -92,8 +100,17 @@
     }
 
     @media (max-width: 480px) {
-      body { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0; background: var(--bg-app); }
-      .app-container { max-width: 100%; border: none; border-radius: 0; box-shadow: none; padding: 16px 16px 28px; }
+      body {
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+        background: var(--bg-app);
+      }
+      .app-container {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px 16px 28px;
+      }
     }
 
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
@@ -310,7 +327,7 @@
     }
     input:focus { outline: none; border-color: var(--accent-blue); background: var(--surface-elevated); box-shadow: 0 0 0 3px var(--accent-blue-glow); }
 
-    /* ---------- Время: кастомная кнопка + пикер ---------- */
+    /* ---------- Время: кнопка + пикер ---------- */
 
     .time-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; min-width: 0; }
     .time-field label {
@@ -525,7 +542,7 @@
     .cal-dots { display: flex; gap: 3px; margin-top: 3px; height: 5px; justify-content: center; }
     .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.9); }
 
-    /* ---------- Кнопки экспорта ---------- */
+    /* ---------- Экспорт ---------- */
 
     .main-btn {
       width: 100%; min-height: 48px; padding: 14px 16px; margin-top: 20px;
@@ -682,8 +699,6 @@
     .app-footer a { color: var(--accent-blue); text-decoration: none; }
     .app-footer a:hover { text-decoration: underline; }
 
-    html { min-height: 100%; overflow-x: hidden; }
-    body { min-height: 100vh; min-height: 100svh; min-height: 100dvh; overflow-x: hidden; overscroll-behavior-y: contain; }
     .brand h2 { min-width: 0; font-size: clamp(17px, 4.6vw, 20px); }
     .history-title, .history-meta { overflow-wrap: anywhere; }
     button, input, summary { touch-action: manipulation; }
@@ -855,7 +870,7 @@
     </div>
 
     <div class="app-footer">
-      О версии · Версия 0.8.3<br>
+      О версии · Версия 0.8.4<br>
       Создатель: <strong>navip49</strong> · <a href="mailto:navip49@gmail.com">navip49@gmail.com</a>
     </div>
   </div>
